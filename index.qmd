@@ -1,0 +1,53 @@
+---
+title: "How closely should you check an LLM's work?"
+pagetitle: "How closely should you check an LLM's work?"
+description: "A dashboard rating LLMs on 30 kinds of work, from R and Python to hydrology, climate adaptation and policy, with the evidence behind each rating."
+page-layout: full
+toc: false
+body-classes: dashboard
+include-in-header: assets/structured-data.html
+include-after-body:
+  - text: '<script src="assets/dashboard.js" defer></script>'
+resources:
+  - assets/dashboard.js
+---
+
+::: {.lede}
+Thirty kinds of work, rated by the model itself and then adjusted against published tests. The further right the line runs, the more you can hand over.
+:::
+
+{{< include _generated/log.md >}}
+
+::: {.columns-2}
+::: {}
+## Summary
+
+{{< include data/summaries/claude-opus-5-6.md >}}
+
+This summarises the [full Claude Opus 5.6 report](models/claude-opus-5-6.qmd).
+:::
+
+::: {}
+## How good is the evidence?
+
+{{< include _generated/coverage.md >}}
+:::
+:::
+
+## Opus 5.6 and Sonnet 5.6 on the same tests
+
+Sonnet 5.6 has not rated itself here yet, but published tests already allow a first comparison.
+
+{{< include _generated/head_to_head.md >}}
+
+## Beyond the 30 roles
+
+{{< include _generated/areas_short.md >}}
+
+[What to expect in each area, with sources](strengths.qmd)
+
+## Add another model {#add}
+
+{{< include _generated/models.md >}}
+
+Give any LLM the same prompt, add its ratings to the data files, and it appears in the dashboard. [See how to add a model](method.qmd#add-a-model).

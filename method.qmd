@@ -1,0 +1,54 @@
+---
+title: "Method"
+description: "How the ratings are made, the prompt to give another LLM, and how to add its results to the dashboard."
+---
+
+## How a rating is made
+
+1. **Ask first.** The model rates itself on all 30 roles in a fresh conversation, with web search off.
+2. **Then search.** Look for published results on that exact model, then on its predecessors. Open every source.
+3. **Grade the evidence** from A to D.
+4. **Adjust by rule**, writing down the reason each time.
+
+The rules for adjusting are:
+
+- Lower a rating by one level if recent results contradict it, or if recent studies show the same failure across several models.
+- Lower a 3 or 4 by one level if the model's own confidence is low and there is no grade A or B evidence.
+- Raise a rating only on grade A evidence.
+- Results more than about a year older than the model, or without a published method, change confidence but not the level.
+
+## Evidence grades
+
+{{< include _generated/grades.md >}}
+
+## The prompt
+
+Copy this without changes, so that models can be compared.
+
+{{< include _generated/prompt.md >}}
+
+## Add a model
+
+1. Run the prompt above in a fresh conversation and keep the answer unedited.
+2. Add one row to `data/models.csv`, with the exact model name and the date.
+3. Add 30 rows to `data/ratings.csv`, one for each role. Add any new sources to `data/evidence.csv`.
+4. Optionally, add a short summary as `data/summaries/<model_id>.md`, and other strengths to `data/other_areas.csv`.
+5. Run `quarto render`. It stops and names the problem if a role, grade or source is missing.
+
+The new model then gets its own report page, and the dashboard can show it alone or against another model.
+
+## Limits
+
+- Claude Opus 5.6 rated itself and also judged the evidence. Asking a different LLM to regrade the evidence would be a useful check.
+- The self-ratings were written before searching, but the model's training includes discussion of some benchmarks.
+- Some papers were too long to read in full, so their appendices may hold details that were missed.
+- One relevant paper, Wilby (2025) on using ChatGPT for climate risk and adaptation assessment, could not be opened and had no influence.
+- Published tests measure narrow tasks. A log of your own corrections is better evidence about your own work.
+
+## Reuse and citation
+
+Text and data are available under the [Creative Commons Attribution 4.0 International licence](https://creativecommons.org/licenses/by/4.0/). You can share and adapt them, including commercially, if you give credit and note any changes.
+
+Suggested credit: Macleod, K. and Claude Opus 5.6 (2026). *LLM assistant capabilities*. <https://kitmacleod.github.io/llm-assistant-capabilities/>
+
+The Commissioner typeface is licensed separately under the SIL Open Font License.

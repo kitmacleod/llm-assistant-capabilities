@@ -1,0 +1,31 @@
+role_id,group,role
+1,Data science and engineering,Python analysis
+2,Data science and engineering,R analysis
+3,Data science and engineering,Statistical inference
+4,Data science and engineering,Forecasting and machine learning
+5,Data science and engineering,Geospatial and remote sensing
+6,Data science and engineering,Data visualisation
+7,Data science and engineering,SQL and data modelling
+8,Data science and engineering,Python pipelines
+9,Data science and engineering,JavaScript/TypeScript back end
+10,Software engineering,Python packages and applications
+11,Software engineering,Go
+12,Software engineering,Rust
+13,Software engineering,Front-end build
+14,Software engineering,Visual and interaction design
+15,Software engineering,Accessibility
+16,Software engineering,"Debugging, testing and code review"
+17,Software engineering,"Cloud, DevOps and command line"
+18,Software engineering,Security
+19,"Water, climate and land",Hydrological science
+20,"Water, climate and land",Hydrological and hydraulic modelling
+21,"Water, climate and land",Water resources planning
+22,"Water, climate and land",Flood and drought risk
+23,"Water, climate and land",Climate projections
+24,"Water, climate and land",Climate adaptation
+25,"Water, climate and land",Land use research
+26,Social science and policy,Quantitative social science
+27,Social science and policy,Qualitative research
+28,Social science and policy,Evidence synthesis
+29,Social science and policy,Policy writing
+30,Social science and policy,Policy judgement and stakeholder context

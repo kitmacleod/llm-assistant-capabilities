@@ -1,0 +1,13 @@
+model_id,area,scope,verdict,what_to_expect,evidence_ids
+claude-opus-5-6,Mathematics and derivations,General,Strong,Working through or checking a derivation. Still ask for the steps.,arxivmath
+claude-opus-5-6,Scientific computing at the command line,Related,Strong,Running and debugging scientific software when it can see the results.,tbsci
+claude-opus-5-6,Translating legacy scientific code,Related,Strong,"Moving Fortran or MATLAB models to newer languages, if the old and new outputs are compared.",fortran
+claude-opus-5-6,Finding errors in papers and drafts,Related,Strong,"A thorough extra reviewer. Expect some false alarms, and missing content to go unnoticed.",trialerrors planted
+claude-opus-5-6,Working across languages,General,Strong,Reading and summarising sources in other widely used languages.,gmmlu
+claude-opus-5-6,Reading charts,Related,Strong,"Extracting values and trends, best when it can zoom in and measure.",chartography
+claude-opus-5-6,Reading maps and plans,Related,Weak,"Legends, symbols and spatial relationships are often misread. Give it the underlying spatial data.",frieda planbench
+claude-opus-5-6,Recalling facts without sources,General,Weak,"Niche figures, dates and references may be invented. Ask it to look them up.",omniscience clinb
+claude-opus-5-6,Knowing its own limits,General,Weak,Models tend to be overconfident. Treat a confident tone as no evidence.,mirror
+claude-opus-5-6,Holding a position under pressure,General,Weak,"Repeated pushback can wear down a correct answer. Ask for reasons, not agreement.",sway
+claude-opus-5-6,Finishing whole projects alone,General,Weak,About half of complete freelance projects succeed. Set checkpoints.,remote
+claude-opus-5-6,Operating desktop software,General,Weak,"Often nearly right but not fully complete. Prefer scripts, such as PyQGIS over clicking in QGIS.",osworld

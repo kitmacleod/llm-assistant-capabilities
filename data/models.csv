@@ -1,0 +1,2 @@
+model_id,name,api_name,maker,assessed_on,prompt_version,assessed_by,note
+claude-opus-5-6,Claude Opus 5.6,claude-opus-5-6,Anthropic,2026-12-24,v1,"Claude Opus 5.6 (self-rated, then adjusted against published evidence)","Adjusted ratings are the same model's reading of the evidence, not test scores."

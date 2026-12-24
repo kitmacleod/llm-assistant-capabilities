@@ -1,0 +1,31 @@
+model_id,role_id,self_rating,self_confidence,adjusted_rating,evidence_grade,best_at,check_for,reason_for_change,evidence_ids
+claude-opus-5-6,1,4,high,4,B,"Cleaning, joining, summarising, plotting with code it can run",Dropped rows or a bad join that was not flagged,,causalds dab
+claude-opus-5-6,2,3,medium,3,B,"tidyverse, ggplot2, standard models",Outdated or invented arguments in smaller packages,,posit-r repro
+claude-opus-5-6,3,3,medium,3,B,Choosing and explaining standard methods,Causal claims the design cannot support; intervals that are too narrow,,causalds
+claude-opus-5-6,4,3,medium,3,C,"Baselines, pipelines, evaluation code",Leakage across time or space; over-optimistic validation,,causalds
+claude-opus-5-6,5,3,medium,2,B,"GDAL, xarray, sf, terra code","A missing step, wrong projection or wrong units behind a plausible map",An earlier Opus completed under a third of tasks in a 2026 GIS benchmark.,gisagent
+claude-opus-5-6,6,3,high,3,C,"Fast, clear standard charts",Overlapping labels or a misleading scale,,chartography
+claude-opus-5-6,7,3,high,3,B,"Complex queries, schema drafts",A messy column misread; business-rule edge cases,,dataeng dab
+claude-opus-5-6,8,3,high,3,B,Writing and refactoring ETL and tests,"Late data, retries, and results that differ between runs",,dataeng
+claude-opus-5-6,9,4,medium,3,B,"APIs, typing, integration",Edge-case async and authorisation errors,No current result supports delegating; security tests still find frequent flaws in generated JavaScript.,multiswe veracode
+claude-opus-5-6,10,4,high,3,A,Multi-file changes checked by tests,"Over-building, or passing tests while missing intent",Between 42% and 49% of hard coding tasks still fail.,frontiercode frontiercode-aa
+claude-opus-5-6,11,3,medium,3,B,Idiomatic services and command-line tools,Goroutine leaks and races,,swemulti
+claude-opus-5-6,12,3,medium,3,B,"Getting to compiling, tested code","Awkward ownership design, needless cloning, weak unsafe review",,swemulti multiswe
+claude-opus-5-6,13,4,high,4,A,Working React and HTML interfaces quickly,State bugs visible only in real use,,vibecode
+claude-opus-5-6,14,3,medium,3,A,Competent layouts and variants,Generic look; weak judgement of what real users need,,webdev
+claude-opus-5-6,15,3,medium,2,B,"Semantic markup, ARIA, contrast fixes",Passing automated checks but failing with a screen reader,Every page an earlier Opus built had automated accessibility errors.,webaccess
+claude-opus-5-6,16,3,high,3,A,Tracing reproducible faults,Tests that confirm the model's own assumption; missed cross-system bugs,,swemm
+claude-opus-5-6,17,3,medium,3,A,"Scripts, CI, configuration",Acting on a wrong picture of the live system,,terminal terminal-vals
+claude-opus-5-6,18,3,low,2,A,Finding common vulnerability classes,False reassurance; insecure defaults,Roughly a quarter of security-tested code from its predecessor failed.,veracode
+claude-opus-5-6,19,3,medium,3,B,Explaining processes and theory,Generalising textbook behaviour to a catchment where it fails,,hydrose
+claude-opus-5-6,20,2,medium,2,B,"Pre- and post-processing, calibration scripts",Physically wrong set-up that runs and scores acceptably,,hydroagent gisagent
+claude-opus-5-6,21,2,medium,2,C,"Framing options, summarising frameworks",Wrong or out-of-date regulatory detail,,hydrose
+claude-opus-5-6,22,2,medium,2,C,Return-period and index calculations,Under-stating uncertainty in extremes and non-stationarity,,hydroagent
+claude-opus-5-6,23,3,medium,3,C,"CMIP-style data handling, scenario explanation",Poor choice of ensemble or bias adjustment for the use,,clinb
+claude-opus-5-6,24,3,low,2,C,"Structuring options, linking literature",Generic advice with little evidence it works locally,Low confidence in the self-rating and no direct evidence.,clinb
+claude-opus-5-6,25,2,low,2,D,"Literature framing, land cover analysis code",Confusing land cover with land use; missing tenure and history,,
+claude-opus-5-6,26,3,medium,3,B,"Regression, survey and causal design code",Causal language the design does not support,,repro causalds
+claude-opus-5-6,27,2,medium,2,C,"First-pass coding, organising themes",Dissent and context flattened into tidy themes; invented quotations,,qualreview
+claude-opus-5-6,28,3,medium,2,B,"Screening, extraction, structuring",Missed studies; citations that do not exist or do not support the claim,Recent studies across models report invented references and incomplete extraction.,clinb scilit
+claude-opus-5-6,29,3,high,3,B,Clear briefs for a stated audience,Smoothing over disagreement and uncertainty,,sci2pol overgen
+claude-opus-5-6,30,2,medium,2,D,Mapping positions and trade-offs,Unwritten politics that the model does not know about,,
