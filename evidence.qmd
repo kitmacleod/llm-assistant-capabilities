@@ -1,0 +1,10 @@
+---
+title: "Evidence"
+description: "The published benchmarks and studies behind the ratings, with the model tested, the date, who ran each test and a link to the source."
+page-layout: full
+toc: false
+---
+
+Check the model and date before relying on any row. Results from the model's own maker are marked by who ran the test. [Download this table as CSV](data/evidence.csv).
+
+{{< include _generated/evidence.md >}}

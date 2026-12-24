@@ -1,0 +1,7 @@
+---
+title: "Page not found"
+description: "This page does not exist."
+toc: false
+---
+
+The address may have changed. Go to the [dashboard](/index.qmd) or use the search in the menu.

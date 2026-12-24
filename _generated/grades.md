@@ -1,0 +1,4 @@
+- **A**: This model or its immediate predecessor, on closely matching work
+- **B**: An older model from the same maker, on matching work
+- **C**: Neighbouring work, or other makers' models only
+- **D**: Nothing found

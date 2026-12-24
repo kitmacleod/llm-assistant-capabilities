@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kitmacleod.github.io/llm-assistant-capabilities/sitemap.xml

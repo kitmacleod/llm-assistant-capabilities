@@ -1,0 +1,9 @@
+benchmark,measures,model,score,run_by,published,url
+FrontierCode 2.0 Main,Hard coding,Claude Opus 5.6,57.6,Anthropic,Dec 2026,https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6
+FrontierCode 2.0 Main,Hard coding,Claude Sonnet 5.6,52.1,Anthropic,Dec 2026,https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6
+Terminal-Bench 4.1,Command line,Claude Opus 5.6,73.0,Anthropic,Dec 2026,https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6
+Terminal-Bench 4.1,Command line,Claude Sonnet 5.6,67.9,Anthropic,Dec 2026,https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6
+Terminal-Bench-Science 0.1,Scientific computing,Claude Opus 5.6,79.3,Anthropic,Dec 2026,https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6
+Terminal-Bench-Science 0.1,Scientific computing,Claude Sonnet 5.6,74.9,Anthropic,Dec 2026,https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6
+Vibe Code Bench 1.1.1,Complete web apps,Claude Opus 5.6,80.5,Vals AI,Dec 2026,https://www.vals.ai/benchmarks/vibe-code
+Vibe Code Bench 1.1.1,Complete web apps,Claude Sonnet 5.6,83.3,Vals AI,Dec 2026,https://www.vals.ai/benchmarks/vibe-code
