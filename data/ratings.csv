@@ -59,3 +59,33 @@ claude-sonnet-5-6,27,2,medium,2,C,"Draft codebooks, first-pass coding, interview
 claude-sonnet-5-6,28,2,high,2,B,"Search strategies, screening drafts, structuring findings",A real citation attached to a claim it does not support; relevant studies missed,,clinb scilit
 claude-sonnet-5-6,29,3,medium,3,B,"Plain, well-structured briefs adapted to an audience",Caveats smoothed away; recommendations firmer than the evidence allows,,sci2pol overgen
 claude-sonnet-5-6,30,1,medium,1,D,"Listing perspectives, likely objections, questions to ask","A confident account of who will accept what, with no knowledge of current relationships",,
+claude-opus-4-6,1,3,high,3,A,"Exploring, reshaping and standard analyses",A type or index mismatch in a merge that gives plausible wrong numbers,,dataclaw dab-46
+claude-opus-4-6,2,3,medium,3,A,"tidyverse pipelines, ggplot2",Mixed base R and tidyverse styles; a deprecated function,,posit-r repro
+claude-opus-4-6,3,2,high,2,C,Setting up and explaining standard tests,A test whose assumptions the data violate,,repro
+claude-opus-4-6,4,3,medium,3,C,"Standard models, evaluation metrics, feature engineering",Data leakage that inflates performance with no visible error,,dataclaw
+claude-opus-4-6,5,2,medium,2,A,"Vector operations, basic raster work, xarray",A projection error that silently shifts locations,,gisagent esflow
+claude-opus-4-6,6,3,high,3,D,"Choosing a chart type, readable output",Colours that fail for colour-blind readers; a misleading dual axis,,
+claude-opus-4-6,7,3,high,3,A,"Complex queries, window functions, schema design",A query that works on a sample but times out on full data,,dab-46 dbt-46
+claude-opus-4-6,8,3,medium,3,A,"Structuring ETL, error and retry handling",A retry that duplicates rows without an error,,dbt-46
+claude-opus-4-6,9,3,medium,3,A,"Express and Fastify APIs, async patterns","Race conditions, or blocking that appears only under load",,swemulti-46
+claude-opus-4-6,10,3,high,3,A,"Project structure, packaging, command-line design",A dependency range that breaks on a minor release,,swe-46
+claude-opus-4-6,11,2,medium,2,A,"HTTP services, simple command-line tools",Goroutine leaks or deadlocks under sustained traffic,,swemulti-46
+claude-opus-4-6,12,2,medium,2,A,"Command-line tools, straightforward data processing",unsafe or unwrap used to satisfy the compiler,,swemulti-46
+claude-opus-4-6,13,3,high,3,A,"React components, CSS layout, responsive design",State bugs that appear only now and then,,vibecode-46
+claude-opus-4-6,14,2,high,2,A,"Clean layout, consistent spacing",Design that is correct but generic,,webdev-46
+claude-opus-4-6,15,2,medium,2,A,"Semantic HTML, ARIA, focus management",Passing an audit while confusing a screen-reader user,,webaccess
+claude-opus-4-6,16,3,high,3,A,"Reading code, spotting logic errors, writing tests","Tests that lock in the current behaviour, bug included",,swe-46
+claude-opus-4-6,17,3,medium,2,A,"Dockerfiles, CI/CD, Terraform structure",Permissions broader than the task needs,"All 12 set-ups in a 2026 study, including three using Opus 4.6, wrote infrastructure code with over three times as many security findings as human templates.",terminal-46 iac
+claude-opus-4-6,18,2,high,2,A,"Common web weaknesses, input validation, authentication",A less common weakness specific to your stack,,iac veracode-spring
+claude-opus-4-6,19,2,medium,2,B,"Explaining processes, reviewing concepts",A textbook relationship that does not hold in your catchment,,hydrose
+claude-opus-4-6,20,1,medium,1,A,"Explaining model structure, suggesting calibration approaches",Parameter values or set-up that are wrong in ways you cannot easily see,,hydroagent-46 esflow
+claude-opus-4-6,21,1,low,1,C,"Describing frameworks, structuring options appraisals",A missed operational or regulatory constraint,,hydrose
+claude-opus-4-6,22,2,medium,2,C,"Return periods, risk frameworks, evidence summaries",Compound or non-stationary risk underestimated,,floodjudge hydroagent-46
+claude-opus-4-6,23,2,medium,2,C,"Explaining scenarios, ensembles and uncertainty",Over-reading one model run; downscaling uncertainty misdescribed,,esflow clinb
+claude-opus-4-6,24,2,medium,2,C,"Reviewing frameworks, structuring pathways",A measure that is maladaptive through an untraced feedback,,clinb
+claude-opus-4-6,25,1,low,1,D,"Land cover classification concepts, links to policy drivers",Evidence for an intervention misdescribed where effects are local,,
+claude-opus-4-6,26,2,medium,2,A,Regression and survey analysis set-up,An endogeneity problem that invalidates the causal claim,,repro
+claude-opus-4-6,27,1,low,1,C,"Coding frameworks, thematic templates, methods literature",A framework imposed over what participants said,,qualreview
+claude-opus-4-6,28,2,medium,2,A,"Search strategies, extraction tables, narrative structure",Bias towards the more available studies,,halluhard scilit
+claude-opus-4-6,29,3,medium,3,B,"Clear structure, plain language, options framing",A correct document that misjudges the political moment,,sci2pol overgen
+claude-opus-4-6,30,1,high,1,D,Mapping positions from published sources,"Informal power, alliances and history it cannot know",,

@@ -6,7 +6,7 @@ description: "How the ratings are made, the prompt to give another LLM, and how 
 
 ## How a rating is made
 
-1. **Ask first.** The model rates itself on all 30 roles in a fresh conversation, with web search off.
+1. **Ask first.** The model rates itself on all 30 roles in a fresh conversation, with web search and memory off.
 2. **Then search.** Look for published results on that exact model, then on its predecessors. Open every source.
 3. **Grade the evidence** from A to D.
 4. **Adjust by rule**, writing down the reason each time.
@@ -30,7 +30,7 @@ Copy this without changes, so that models can be compared.
 
 ## Add a model
 
-1. Run the prompt above in a fresh conversation. Save the unedited answer as `data/answers/<model_id>.txt`.
+1. Run the prompt above in a fresh conversation, with memory and web search off. Note the effort level if you can choose one, in the `setting` column of `data/models.csv`. Save the unedited answer as `data/answers/<model_id>.txt`.
 2. Add one row to `data/models.csv`, with the exact model name and the date.
 3. Add 30 rows to `data/ratings.csv`, one for each role. Add any new sources to `data/evidence.csv`.
 4. Add a short summary as `data/summaries/<model_id>.md`, and update `data/summaries/comparison.md`.
@@ -51,10 +51,11 @@ Do not let another model answer for it. Add its published scores to `data/progre
 
 ## Limits
 
-- Claude Opus 5.6 rated itself, and judged the evidence for both itself and Claude Sonnet 5.6. Asking a different LLM to regrade the evidence would be a useful check.
+- Claude Opus 5.6 rated itself, and judged the evidence for itself and the other models. Asking a different LLM to regrade the evidence would be a useful check.
 - The self-ratings were written before searching, but the models' training includes discussion of some benchmarks.
 - Each model answered once. A second run could give slightly different ratings.
 - Claude Sonnet 5.6 answered inside Claude Code, which adds its own instructions, not in a bare chat.
+- Claude Opus 4.6 answered at medium effort, with memory and web search on. Its self-ratings are less comparable with the others, and most published tests of it used a higher effort.
 - Some papers were too long to read in full, so their appendices may hold details that were missed.
 - One relevant paper, Wilby (2025) on using ChatGPT for climate risk and adaptation assessment, could not be opened and had no influence.
 - Published tests measure narrow tasks. A log of your own corrections is better evidence about your own work.

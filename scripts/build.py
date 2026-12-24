@@ -106,7 +106,8 @@ def write(path, text):
 
 
 def source_line(m):
-    return f'{esc(m["name"])} (<code>{esc(m["api_name"])}</code>), {nice_date(m["assessed_on"])}'
+    setting = f', {esc(m["setting"])}' if m["setting"] else ""
+    return f'{esc(m["name"])} (<code>{esc(m["api_name"])}</code>){setting}, {nice_date(m["assessed_on"])}'
 
 
 # Landing page -----------------------------------------------------------------
@@ -151,7 +152,7 @@ shown = "".join(f'<label><input type="checkbox" value="{m["model_id"]}" checked>
 
 def tally(n):
     return "".join(
-        f'<span data-m="{m["model_id"]}"><b>{sum(r["adjusted_rating"] == n for r in by_model[m["model_id"]].values())}</b> {esc(m["name"])}</span>'
+        f'<span data-m="{m["model_id"]}"><b>{sum(r["adjusted_rating"] == n for r in by_model[m["model_id"]].values())}</b> {esc(m["name"].removeprefix("Claude "))}</span>'
         for m in models)
 
 
@@ -160,7 +161,7 @@ buttons = "".join(
     for n in (4, 3, 2, 1))
 scale = "".join(f"<span>{LEVELS[n]}</span>" for n in (1, 2, 3, 4))
 heads = "".join(
-    f'<th scope="col" data-m="{m["model_id"]}"><a href="models/{m["model_id"]}.html">{esc(m["name"])}</a><span class="when">{nice_date(m["assessed_on"])}</span>'
+    f'<th scope="col" data-m="{m["model_id"]}"><a href="models/{m["model_id"]}.html">{esc(m["name"])}</a><span class="when">{esc(m["setting"].capitalize()) + "<br>" if m["setting"] else ""}{nice_date(m["assessed_on"])}</span>'
     f'<span class="scale" aria-hidden="true">{scale}</span></th><th scope="col" class="grade" data-m="{m["model_id"]}"><abbr title="Evidence grade, A to D">Evid.</abbr></th>'
     for m in models)
 compare = '<button type="button" id="differences" aria-pressed="false">Highlight differences</button>' if len(models) > 1 else ""
@@ -242,7 +243,7 @@ chart = f"""<figure class="year"><figcaption>{INDEX}, by release date. It combin
 <details><summary>All scores and sources</summary>{table(["Model", "Released", "Score"], [[f'<a href="{esc(d["url"])}">{esc(d["model"])}</a>', nice_date(d["released"]), d["score"]] for d in line], f"{INDEX}, run by {esc(line[0]['run_by'])}, read {esc(line[0]['published'])}.", " narrow")}</details></figure>"""
 write(OUT / "year.md", raw(chart))
 write(OUT / "year_tests.md", raw(score_table([d for d in progress if d["benchmark"] != INDEX],
-    "Tests that both Claude Opus 4.5 and Claude Opus 5.6 took. Claude Sonnet 5.6 is shown where it has a score. Epoch does not state the reasoning settings on these pages. Vals AI ran Opus 4.5 without extended thinking.")))
+    "Tests that both Claude Opus 4.5 and Claude Opus 5.6 took. Claude Opus 4.6 and Claude Sonnet 5.6 are shown where they have a score. Epoch does not state the reasoning settings on these pages. Vals AI ran Opus 4.5 without extended thinking.")))
 
 
 def area_table(m):
@@ -266,8 +267,9 @@ write(OUT / "evidence.md", raw(table(
       esc(e["result"]) + (f'<span class="sub">{esc(e["note"])}</span>' if e["note"] else ""), esc(e["published"]), esc(e["run_by"])] for e in evidence],
     "Published tests used in the ratings. Each row names the model that was tested, which is often older than the model being rated.")))
 write(OUT / "models.md", raw(table(
-    ["Model", "Made by", "Assessed", "Prompt"],
-    [[f'<a href="models/{m["model_id"]}.html">{esc(m["name"])}</a>', esc(m["maker"]), nice_date(m["assessed_on"]), esc(m["prompt_version"])] for m in models],
+    ["Model", "Made by", "Assessed", "Prompt", "Set-up"],
+    [[f'<a href="models/{m["model_id"]}.html">{esc(m["name"])}</a>', esc(m["maker"]), nice_date(m["assessed_on"]), esc(m["prompt_version"]),
+      esc(". ".join(x for x in (m["setting"].capitalize(), m["conditions"]) if x)) or "Web search off. Effort not recorded"] for m in models],
     "Models assessed so far.")))
 prompt = (ROOT / "assets/self-assessment-prompt.txt").read_text(encoding="utf-8").strip()
 write(OUT / "prompt.md", f"````{{.markdown .prompt}}\n{prompt}\n````\n")
@@ -289,7 +291,7 @@ page-layout: full
 <!-- Built by scripts/build.py. Edit the files in data/ instead. -->
 
 ::: {{.assessed}}
-Model: **{m['name']}** (`{m['api_name']}`), made by {m['maker']}. Assessed {nice_date(m['assessed_on'])} with prompt {m['prompt_version']}. {m['assessed_by']}. [Read its original answer](../data/answers/{m['model_id']}.txt).
+Model: **{m['name']}** (`{m['api_name']}`){', ' + m['setting'] if m['setting'] else ''}, made by {m['maker']}. Assessed {nice_date(m['assessed_on'])} with prompt {m['prompt_version']}. {m['assessed_by']}. {m['conditions'] + '. ' if m['conditions'] else ''}[Read its original answer](../data/answers/{m['model_id']}.txt).
 :::
 
 ## Summary

@@ -24,11 +24,11 @@ Two models can share a rating and still differ in ability. [The test scores](#a-
 
 {{< include data/summaries/comparison.md >}}
 
-Each model has its own report: [Claude Opus 5.6](models/claude-opus-5-6.qmd) and [Claude Sonnet 5.6](models/claude-sonnet-5-6.qmd).
+Each model has its own report: [Claude Opus 5.6](models/claude-opus-5-6.qmd), [Claude Sonnet 5.6](models/claude-sonnet-5-6.qmd) and [Claude Opus 4.6](models/claude-opus-4-6.qmd).
 
 ## A year of change
 
-Claude Opus 4.5 came out in November 2025. It has no ratings here because it has not answered the prompt, but published scores show how far the models have moved since then.
+Claude Opus 4.5 came out in November 2025. It has no ratings here because it has not answered the prompt. The oldest model with ratings is Claude Opus 4.6, from February 2026. Published scores cover the whole period.
 
 {{< include _generated/year.md >}}
 
