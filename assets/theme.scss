@@ -1,25 +1,21 @@
 /*-- scss:defaults --*/
-$ink: #14262e;
-$quiet: #4c626b;
-$water: #075f78;
-$shallow: #cfe6eb;
-$ochre: #a34a00;
-$rule: #c9d5d9;
-
+// The colours come from light.scss and dark.scss.
 $font-family-sans-serif: "Commissioner", system-ui, sans-serif;
 $headings-font-weight: 650;
 $body-color: $ink;
 $link-color: $water;
 $primary: $water;
-$navbar-bg: #ffffff;
+$body-bg: $ground;
+$navbar-bg: $ground;
 $navbar-fg: $ink;
 $navbar-hl: $water;
-$footer-bg: #ffffff;
+$footer-bg: $ground;
 $footer-fg: $quiet;
 $font-size-root: 17px;
 $border-radius: 3px;
 
 /*-- scss:rules --*/
+:root { color-scheme: $scheme; }
 body { line-height: 1.55; }
 h1, h2, h3 { letter-spacing: -0.012em; text-wrap: balance; }
 h2, .h2 { border-bottom: 0; margin-top: 3rem; padding-bottom: 0; }
@@ -34,15 +30,16 @@ main a { text-underline-offset: 0.15em; }
 .assessed { border-left: 4px solid $water; padding-left: 1rem; }
 
 /* The prompt: long lines wrap, and the box scrolls up and down */
-pre.prompt { max-height: 28rem; overflow: hidden auto; margin: 0; padding: 1rem 1.2rem; background: #f4f7f8; border: 1px solid $rule;
+pre.prompt { max-height: 28rem; overflow: hidden auto; margin: 0; padding: 1rem 1.2rem; background: $panel; border: 1px solid $rule;
   /* Drawn by hand so that it always shows, even where the system hides scrollbars */
   &::-webkit-scrollbar { width: 14px; }
-  &::-webkit-scrollbar-track { background: #dfe7ea; }
-  &::-webkit-scrollbar-thumb { background: #6d868f; border: 3px solid #dfe7ea; border-radius: 7px; }
+  &::-webkit-scrollbar-track { background: $scroll-track; }
+  &::-webkit-scrollbar-thumb { background: $scroll-thumb; border: 3px solid $scroll-track; border-radius: 7px; }
   code.sourceCode { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.86rem; line-height: 1.5; }
   code.sourceCode > span { text-indent: 0; padding-left: 0; }
   code span { color: $ink !important; font-weight: 400 !important; } }
 
+div.sourceCode:has(> pre.prompt) { border: 0; background: none; }
 :has(> pre.prompt) > .code-copy-button, pre.prompt > .code-copy-button { right: 18px; }
 :has(> div > pre.prompt) > .code-copy-button { right: 18px; }
 
@@ -57,7 +54,7 @@ table.data {
 }
 .bar { display: grid; grid-template-columns: 9rem minmax(4rem, 1fr) 3.6rem; gap: 0.6rem; align-items: center;
   b { font-weight: 400; } &.top b { font-weight: 700; } }
-.rail { background: #edf2f4; height: 0.6rem; i { display: block; height: 100%; background: #86a6b0; } }
+.rail { background: $rail; height: 0.6rem; i { display: block; height: 100%; background: $bar; } }
 .top .rail i { background: $water; }
 
 /* A year of change */
@@ -69,10 +66,10 @@ table.data {
 .area { position: absolute; inset: 0 3.6rem 0 4rem;
   svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
   polyline { fill: none; stroke: $water; stroke-width: 2.5px; stroke-linejoin: round; vector-effect: non-scaling-stroke; } }
-.dot { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border: 2px solid #fff; border-radius: 50%; background: $water;
-  > span { position: absolute; bottom: 15px; left: 50%; transform: translateX(-50%); text-align: center; white-space: nowrap; font-size: 0.85rem; line-height: 1.2; text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 3px #fff, 0 0 3px #fff; }
+.dot { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border: 2px solid $ground; border-radius: 50%; background: $water;
+  > span { position: absolute; bottom: 15px; left: 50%; transform: translateX(-50%); text-align: center; white-space: nowrap; font-size: 0.85rem; line-height: 1.2; text-shadow: 0 0 3px $ground, 0 0 3px $ground, 0 0 3px $ground, 0 0 3px $ground; }
   b { display: block; font-size: 1.25rem; font-weight: 700; }
-  &.other { background: #fff; border-color: $water; > span { bottom: auto; top: 15px; } } }
+  &.other { background: $ground; border-color: $water; > span { bottom: auto; top: 15px; } } }
 .dates { display: flex; justify-content: space-between; margin: 0.4rem 1.4rem 0 2.4rem; color: $quiet; font-size: 0.85rem; }
 
 /* Dashboard */
@@ -85,14 +82,14 @@ table.data {
   fieldset { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1.2rem; }
   legend { float: none; width: auto; font-size: 1rem; margin: 0; padding: 0; display: contents; }
   label { font-weight: 600; } input { width: 1.05rem; height: 1.05rem; accent-color: $water; vertical-align: -0.12rem; margin-right: 0.2rem; } }
-#differences { font: inherit; font-weight: 600; color: $ink; background: #fff; border: 1.5px solid $ink; border-radius: 3px; padding: 0.35rem 0.8rem;
-  &[aria-pressed="true"] { background: $water; border-color: $water; color: #fff; } &:disabled { color: $quiet; border-color: $rule; } }
+#differences { font: inherit; font-weight: 600; color: $ink; background: $ground; border: 1.5px solid $ink; border-radius: 3px; padding: 0.35rem 0.8rem;
+  &[aria-pressed="true"] { background: $water; border-color: $water; color: $on-water; } &:disabled { color: $quiet; border-color: $rule; } }
 .filters { display: grid; grid-template-columns: repeat(4, 1fr); border: 1.5px solid $ink; border-radius: 3px; overflow: hidden;
-  button { appearance: none; border: 0; border-left: 1px solid $rule; background: #fff; color: $ink; text-align: left; padding: 0.7rem 0.9rem; line-height: 1.3;
+  button { appearance: none; border: 0; border-left: 1px solid $rule; background: $ground; color: $ink; text-align: left; padding: 0.7rem 0.9rem; line-height: 1.3;
     &:first-child { border-left: 0; }
-    &:hover:not(:disabled):not([aria-pressed="true"]) { background: #edf5f7; }
-    &[aria-pressed="true"] { background: $water; color: #fff; }
-    &:disabled { color: $quiet; background: #f4f7f8; }
+    &:hover:not(:disabled):not([aria-pressed="true"]) { background: $hover; }
+    &[aria-pressed="true"] { background: $water; color: $on-water; }
+    &:disabled { color: $quiet; background: $panel; }
     &:focus-visible { outline-offset: -4px; }
     vertical-align: top;
     .name, .means, .tally span { display: block; } .means { font-size: 0.85rem; min-height: 2.6em; }
@@ -118,19 +115,19 @@ table.data {
 .track { position: relative; padding: 0; }
 .plot { position: absolute; inset: 0; background: linear-gradient(to right, $rule 1px, transparent 1px) 0 0 / 25% 100%; border-right: 1px solid $rule;
   i { position: absolute; top: 0; }
-  .fill { left: 0; bottom: 0; background: $shallow; mix-blend-mode: multiply; }
+  .fill { left: 0; bottom: 0; background: $shallow; mix-blend-mode: $blend; }
   .run { bottom: -1px; width: 4px; margin-left: -2px; background: $water; z-index: 2; }
   .step { height: 4px; margin-top: -2px; background: $water; z-index: 2; box-shadow: -2px 0 $water, 2px 0 $water; }
   .shift { top: 50%; border-top: 2px dotted $ink; }
-  .own { top: 50%; width: 11px; height: 11px; margin: -5px 0 0 -5px; border: 2px solid $ink; border-radius: 50%; background: #fff; z-index: 3; } }
+  .own { top: 50%; width: 11px; height: 11px; margin: -5px 0 0 -5px; border: 2px solid $ink; border-radius: 50%; background: $ground; z-index: 3; } }
 .stratum { background-repeat: repeat-y; background-position: 0 0; background-size: 18px auto; }
 .borehole caption { position: absolute !important; }
-code:not(.sourceCode code) { color: $ink; background: #edf2f4; }
+code:not(.sourceCode code) { color: $ink; background: $rail; }
 @mixin lith($svg) { background-image: url("data:image/svg+xml,#{$svg}"); }
-.s0 { @include lith("%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Cg fill='%2314262e'%3E%3Ccircle cx='3' cy='3' r='1.2'/%3E%3Ccircle cx='12' cy='7' r='1.2'/%3E%3Ccircle cx='6' cy='13' r='1.2'/%3E%3Ccircle cx='15' cy='16' r='1.2'/%3E%3C/g%3E%3C/svg%3E"); }
-.s1 { @include lith("%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Cpath d='M0 1h18M0 10h18M5 1v9M14 10v8' stroke='%2314262e' fill='none'/%3E%3C/svg%3E"); }
-.s2 { @include lith("%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Cpath d='M0 5q4.500-4 9 0t9 0M0 14q4.500-4 9 0t9 0' stroke='%23075f78' stroke-width='1.500' fill='none'/%3E%3C/svg%3E"); }
-.s3 { @include lith("%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Cpath d='M1 4h7M11 4h6M5 10h8M0 16h5M9 16h7' stroke='%2314262e' stroke-width='1.500' fill='none'/%3E%3C/svg%3E"); }
+.s0 { @include lith("%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Cg fill='%23#{$pattern}'%3E%3Ccircle cx='3' cy='3' r='1.2'/%3E%3Ccircle cx='12' cy='7' r='1.2'/%3E%3Ccircle cx='6' cy='13' r='1.2'/%3E%3Ccircle cx='15' cy='16' r='1.2'/%3E%3C/g%3E%3C/svg%3E"); }
+.s1 { @include lith("%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Cpath d='M0 1h18M0 10h18M5 1v9M14 10v8' stroke='%23#{$pattern}' fill='none'/%3E%3C/svg%3E"); }
+.s2 { @include lith("%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Cpath d='M0 5q4.500-4 9 0t9 0M0 14q4.500-4 9 0t9 0' stroke='%23#{$pattern-water}' stroke-width='1.500' fill='none'/%3E%3C/svg%3E"); }
+.s3 { @include lith("%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Cpath d='M1 4h7M11 4h6M5 10h8M0 16h5M9 16h7' stroke='%23#{$pattern}' stroke-width='1.500' fill='none'/%3E%3C/svg%3E"); }
 .key { font-size: 0.86rem; color: $quiet; margin: 0.9rem 0 0; }
 .k-run { display: inline-block; width: 4px; height: 1rem; background: $water; vertical-align: -0.2rem; margin: 0 0.3rem 0 0; }
 .k-own { display: inline-block; width: 11px; height: 11px; border: 2px solid $ink; border-radius: 50%; vertical-align: -0.05rem; margin: 0 0.3rem 0 1rem; }
