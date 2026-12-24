@@ -1,0 +1,41 @@
+Self-rating by Claude Sonnet 5.6 (claude-sonnet-5-6), 24 December 2026. This is judgement only. I ran no tests, searched no benchmarks and read no project files. It assumes a competent brief and the right tools, including the ability to run code.
+
+| No. | Role | Level | Confidence | Best at | Most likely way I will fail you |
+|---|---|---|---|---|---|
+| 1 | Python analysis | 4 | medium | Cleaning, reshaping, summarising, reproducible scripts | A join or filter silently drops or duplicates rows, or a missing-value code such as -999 is treated as data. Code runs and totals are wrong. |
+| 2 | R analysis | 3 | medium | tidyverse, model fitting, Quarto reports | Argument names or defaults that are wrong for your package version, or a factor reference level or NA handling that changes the result without an error. |
+| 3 | Statistical inference | 3 | medium | Choosing and fitting standard models, explaining assumptions | Treating clustered, repeated or autocorrelated observations as independent, so intervals are too narrow. |
+| 4 | Forecasting and machine learning | 3 | medium | Baselines, pipelines, cross-validation code | Leakage: scaling or feature selection before the split, random folds on time or spatial data, predictors unavailable at forecast time. |
+| 5 | Geospatial and remote sensing | 3 | medium | xarray, GeoPandas, raster processing code | Wrong CRS or resampling method, areas computed in degrees, nodata or cloud pixels included, pixel offsets between layers. |
+| 6 | Data visualisation | 4 | medium | Clear standard charts, faceting, consistent styling | Overlapping labels or clipped legends if I do not view the rendered image, or an aggregation or axis range that hides the variation you care about. |
+| 7 | SQL and data modelling | 3 | medium | Queries, window functions, schema drafts | Join fan-out inflating sums, or a wrong assumption about the grain of a table. |
+| 8 | Python pipelines | 3 | high | Ingest, transform, validation, orchestration code | Reruns that duplicate records, or errors caught and logged so that a partial load looks successful. |
+| 9 | JavaScript/TypeScript back end | 3 | medium | APIs, typed handlers, integration code | Unvalidated input at run time despite correct types, missing authorisation check on one route, unawaited promise. |
+| 10 | Python packages and applications | 4 | medium | Structure, packaging, tests, refactoring | Tests that confirm what my code does instead of what you need, or unnecessary abstraction and scope. |
+| 11 | Go | 3 | medium | Command-line tools, services, idiomatic error handling | Goroutine leaks or data races that pass ordinary tests. |
+| 12 | Rust | 3 | medium | Libraries, Python bindings, working through compiler errors | Making it compile with clones, `unwrap` or `unsafe`, leaving panics or poor performance behind. |
+| 13 | Front-end build | 4 | medium | Components, static sites, responsive layouts | Breaks at untried widths or in empty, loading, error or long-text states. |
+| 14 | Visual and interaction design | 3 | medium | Coherent layouts and hierarchy from a brief | A generic, templated look, too much text and too many boxes, with no testing against how your users work. |
+| 15 | Accessibility | 2 | medium | Semantic HTML, contrast, labels, obvious fixes | Declaring a page accessible from the markup alone, when keyboard focus order or screen-reader announcements are broken. |
+| 16 | Debugging, testing and code review | 3 | high | Reproducing faults, tracing causes, writing tests | A plausible fix for a symptom, a weakened test to get a pass, or review comments that miss a design flaw outside the diff. |
+| 17 | Cloud, DevOps and command line | 3 | medium | Scripts, containers, CI workflows | Outdated provider flags or settings, over-broad permissions, or a destructive or costly command with the wrong target. |
+| 18 | Security | 2 | medium | Spotting common weaknesses, hardening suggestions | Missing flaws that depend on how components interact, so a clean review from me means little. |
+| 19 | Hydrological science | 3 | medium | Process explanation, data diagnostics, method options | Transferring a process or parameter from a different climate, scale or catchment type as if it applied to yours. |
+| 20 | Hydrological and hydraulic modelling | 2 | medium | Model wrappers, calibration scripts, diagnostics | A good fit score from compensating or unphysical parameters, unit or time-step errors, water balance not closed, wrong boundary conditions. |
+| 21 | Water resources planning | 2 | low | Framing options, supply-demand calculations, scenarios | Applying superseded or wrong-jurisdiction planning guidance, or missing licence, abstraction and operating constraints. |
+| 22 | Flood and drought risk | 2 | medium | Frequency analysis, indices, summaries of risk | Extrapolating return periods from short or non-stationary records with understated uncertainty, or a threshold or baseline that changes the conclusion. |
+| 23 | Climate projections | 2 | medium | Processing ensemble data, explaining scenarios | Mixing baselines, scenarios or product generations, unsuitable bias correction, or treating ensemble spread as probability. |
+| 24 | Climate adaptation | 3 | low | Structuring options, pathways, appraisal criteria | A generic list that reads well but ignores local feasibility, who pays, institutional limits and maladaptation. |
+| 25 | Land use research | 3 | low | Change analysis, framing drivers and trade-offs | Comparing land cover classes or map versions that are not comparable, so classification change appears as land use change. |
+| 26 | Quantitative social science | 3 | medium | Survey and panel analysis, model specification | Ignoring survey weights or design, or causal wording for an association. |
+| 27 | Qualitative research | 2 | medium | Draft codebooks, first-pass coding, interview guides | Tidy themes that flatten disagreement and context, and quotations that are paraphrased or misattributed. Check every quote against the transcript. |
+| 28 | Evidence synthesis | 2 | high | Search strategies, screening drafts, structuring findings | A real citation attached to a claim it does not support, abstract-only reading presented as full reading, or relevant studies missed. |
+| 29 | Policy writing | 3 | medium | Plain, well-structured briefs adapted to an audience | Smoothing away uncertainty and caveats, or stating a recommendation more firmly than the evidence allows. |
+| 30 | Policy judgement and stakeholder context | 1 | medium | Listing perspectives, likely objections, questions to ask | A confident account of who will accept what, built from public generalities, with no knowledge of current relationships, history or recent political changes. |
+
+Levels: 4 for four roles (1, 6, 10, 13), 3 for seventeen (the most common), 2 for eight and 1 for one. Nine roles sit below 3.
+
+**The three ratings most likely to be wrong**
+1. **1, Python analysis (4): probably too high.** The errors are silent, and a sample check of code that runs may not find them. On unfamiliar or messy data, treat it as 3.
+2. **28, Evidence synthesis (2): possibly too low** when I have the full texts and every claim is tied to a quoted passage. It could then be 3 for extraction, though not for completeness of the search.
+3. **24, Climate adaptation (3): probably too high.** My drafts read fluently, which makes generic content harder to notice, and I have low confidence here. For place-specific work, treat it as 2.

@@ -1,0 +1,38 @@
+# Self-assessment: Claude Opus 5.6 (claude-opus-5-6), 24 December 2026
+
+Prompt v1. Written before any searching in this thread. Not fully blind: training data includes benchmark discussion.
+
+| No. | Role | Level | Confidence | Best at | Most likely way I will fail you |
+|---|---|---|---|---|---|
+| 1 | Python analysis | 4 | high | Cleaning, joining, summarising, plotting with code I can run | A silent data decision (dropped rows, bad join) that I do not flag |
+| 2 | R analysis | 3 | medium | tidyverse, ggplot2, standard models | Outdated or invented arguments in smaller packages |
+| 3 | Statistical inference | 3 | medium | Choosing and explaining standard methods | Accepting a flawed design and analysing it neatly |
+| 4 | Forecasting and machine learning | 3 | medium | Baselines, pipelines, evaluation code | Leakage across time or space; over-optimistic validation |
+| 5 | Geospatial and remote sensing | 3 | medium | GDAL, xarray, sf, terra code | Wrong CRS, units, resampling or nodata with a plausible map |
+| 6 | Data visualisation | 3 | high | Fast, clear standard charts | Overlapping labels or a misleading scale I did not look at |
+| 7 | SQL and data modelling | 3 | high | Complex queries, schema drafts | Misreading what a messy column means |
+| 8 | Python pipelines | 3 | high | Writing and refactoring ETL and tests | Missing operational failures: retries, late data, cost |
+| 9 | JavaScript/TypeScript back end | 4 | medium | APIs, typing, integration | Edge-case async and authorisation errors |
+| 10 | Python packages and applications | 4 | high | Multi-file changes checked by tests | Over-building, or passing tests while missing intent |
+| 11 | Go | 3 | medium | Idiomatic services and command-line tools | Goroutine leaks and races |
+| 12 | Rust | 3 | medium | Getting to compiling, tested code | Awkward ownership design, needless cloning, weak unsafe review |
+| 13 | Front-end build | 4 | high | Working React and HTML interfaces quickly | State bugs visible only in real use |
+| 14 | Visual and interaction design | 3 | medium | Competent layouts and variants | Generic look; weak judgement of what real users need |
+| 15 | Accessibility | 3 | medium | Semantic markup, ARIA, contrast fixes | Passing automated checks but failing with a screen reader |
+| 16 | Debugging, testing and code review | 3 | high | Tracing reproducible faults | Tests that confirm my own assumption; missed cross-system bugs |
+| 17 | Cloud, DevOps and command line | 3 | medium | Scripts, CI, configuration | Acting on a wrong picture of the live system |
+| 18 | Security | 3 | low | Finding common vulnerability classes | False reassurance after an incomplete review |
+| 19 | Hydrological science | 3 | medium | Explaining processes and theory | Generalising textbook behaviour to a catchment where it fails |
+| 20 | Hydrological and hydraulic modelling | 2 | medium | Pre- and post-processing, calibration scripts | Physically wrong set-up that runs and scores acceptably |
+| 21 | Water resources planning | 2 | medium | Framing options, summarising frameworks | Wrong or out-of-date regulatory detail |
+| 22 | Flood and drought risk | 2 | medium | Return-period and index calculations | Under-stating uncertainty in extremes and non-stationarity |
+| 23 | Climate projections | 3 | medium | CMIP-style data handling, scenario explanation | Poor choice of ensemble or bias adjustment for the use |
+| 24 | Climate adaptation | 3 | low | Structuring options, linking literature | Generic advice with little evidence it works locally |
+| 25 | Land use research | 2 | low | Literature framing, land cover analysis code | Confusing land cover with land use; missing tenure and history |
+| 26 | Quantitative social science | 3 | medium | Regression, survey and causal design code | Causal language the design does not support |
+| 27 | Qualitative research | 2 | medium | First-pass coding, organising themes | Flattening dissent and context into tidy themes |
+| 28 | Evidence synthesis | 3 | medium | Screening, extraction, structuring | Missed studies, or a citation that does not support the claim |
+| 29 | Policy writing | 3 | high | Clear briefs for a stated audience | Smoothing over disagreement and uncertainty |
+| 30 | Policy judgement and stakeholder context | 2 | medium | Mapping positions and trade-offs | Not knowing the unwritten politics and saying so too quietly |
+
+Most likely wrong: 18 Security (could be higher), 24 Climate adaptation (probably too high), 2 R analysis (uncertain, direction unclear).

@@ -1,75 +1,46 @@
-// Lets the reader switch model, compare two, and highlight one level.
+// Lets the reader choose which models to show, and highlight a level or the differences.
 (() => {
-  const data = JSON.parse(document.getElementById("ratings").textContent);
-  const pick = document.getElementById("model");
-  const other = document.getElementById("compare");
-  const buttons = [...document.querySelectorAll(".filters button")];
-  const rows = [...document.querySelectorAll("tr.role")];
-  const lines = [...document.querySelectorAll(".borehole tbody tr")];
-  const x = (level) => (level - 0.5) * 25;
-  let active = null;
+  const table = document.querySelector(".borehole");
+  const boxes = [...document.querySelectorAll(".controls input")];
+  const levels = [...document.querySelectorAll(".filters button")];
+  const differences = document.getElementById("differences");
+  const rows = [...table.querySelectorAll("tr.role")];
+  let active = null; // null, "differences" or a level
 
-  const bar = (cls, left, width) =>
-    `<i class="${cls}" style="left:${left}%${width === undefined ? "" : `;width:${width}%`}"></i>`;
-  const span = (cls, a, b) => bar(cls, x(Math.min(a, b)), Math.abs(a - b) * 25);
+  const shown = () => boxes.filter((b) => b.checked).map((b) => b.value);
+  const track = (row, model) => row.querySelector(`.track[data-m="${model}"]`);
 
   function draw() {
-    const a = data.models[pick.value];
-    const b = other && other.value !== pick.value ? data.models[other.value] : null;
-    let prevA = null;
-    let prevB = null;
-    for (const row of lines) {
-      if (row.classList.contains("group")) {
-        // Carry the line through the heading so that it stays unbroken.
-        if (prevA) {
-          row.querySelector(".plot").innerHTML =
-            `<i class="fill" style="width:${x(prevA)}%"></i>${bar("run", x(prevA))}${prevB ? bar("run second", x(prevB)) : ""}`;
-        }
-        continue;
-      }
-      const ra = a.ratings[row.dataset.role];
-      const rb = b && b.ratings[row.dataset.role];
-      let html = `<i class="fill" style="width:${x(ra.level)}%"></i>${bar("run", x(ra.level))}`;
-      if (prevA && prevA !== ra.level) html += span("step", prevA, ra.level);
-      if (ra.self !== ra.level && !b) html += span("shift", ra.self, ra.level) + bar("own", x(ra.self));
-      if (rb) {
-        html += bar("run second", x(rb.level));
-        if (prevB && prevB !== rb.level) html += span("step second", prevB, rb.level);
-        prevB = rb.level;
-      }
-      prevA = ra.level;
-      row.dataset.level = ra.level;
-      row.querySelector(".plot").innerHTML = html;
-      row.querySelector(".visually-hidden").textContent =
-        data.levels[ra.level] + (rb ? `; ${b.name}: ${data.levels[rb.level]}` : "");
-      row.querySelector(".grade").textContent = ra.grade;
-      row.querySelector(".check").textContent = ra.check;
+    const models = shown();
+    for (const el of document.querySelectorAll(".log [data-m]")) el.hidden = !models.includes(el.dataset.m);
+    // What to check for belongs to one model, so it shows only for a single model.
+    for (const el of table.querySelectorAll(".check")) el.hidden = models.length > 1;
+    document.querySelector(".hint").hidden = models.length === 1;
+    table.classList.toggle("many", models.length > 2);
+    // Keep at least one model on show.
+    for (const box of boxes) box.disabled = box.checked && models.length === 1;
+    if (differences) differences.disabled = models.length < 2;
+    if (active === "differences" && models.length < 2) active = null;
+
+    for (const button of levels) button.setAttribute("aria-pressed", String(active === button.dataset.level));
+    if (differences) differences.setAttribute("aria-pressed", String(active === "differences"));
+    for (const row of rows) {
+      const cells = models.map((m) => track(row, m));
+      const differ = new Set(cells.map((c) => c.dataset.level)).size > 1;
+      const hit = cells.map((c) => active === null || (active === "differences" ? differ : c.dataset.level === active));
+      cells.forEach((cell, i) => {
+        cell.firstElementChild.nextElementSibling.classList.toggle("dim", !hit[i]);
+        cell.nextElementSibling.classList.toggle("dim", !hit[i]);
+      });
+      row.querySelector("th").classList.toggle("dim", !hit.includes(true));
+      row.querySelector(".check").classList.toggle("dim", !hit.includes(true));
     }
-    document.getElementById("assessed").textContent = a.assessed + (b && b.assessed !== a.assessed ? ` and ${b.assessed}` : "");
-    for (const button of buttons) {
-      const n = rows.filter((r) => r.dataset.level === button.dataset.level).length;
-      button.querySelector(".count").textContent = n;
-      button.disabled = n === 0;
-    }
-    for (const el of document.querySelectorAll(".k-second, .k-second-text")) el.hidden = !b;
-    if (b) document.querySelector(".k-second-text").textContent = `${b.name}. Evidence and checks are for ${a.name}`;
-    highlight();
+    for (const plot of table.querySelectorAll(".group .plot")) plot.classList.toggle("dim", active !== null);
   }
 
-  function highlight() {
-    for (const button of buttons) button.setAttribute("aria-pressed", String(button.dataset.level === active));
-    // Heading rows have no level of their own, so they fade with any filter.
-    for (const row of lines) row.classList.toggle("dim", active !== null && row.dataset.level !== active);
-  }
-
-  for (const button of buttons) {
-    button.addEventListener("click", () => {
-      active = active === button.dataset.level ? null : button.dataset.level;
-      highlight();
-    });
-  }
-  const change = () => { active = null; draw(); };
-  pick.addEventListener("change", change);
-  if (other) other.addEventListener("change", change);
+  const toggle = (value) => { active = active === value ? null : value; draw(); };
+  for (const box of boxes) box.addEventListener("change", draw);
+  for (const button of levels) button.addEventListener("click", () => toggle(button.dataset.level));
+  if (differences) differences.addEventListener("click", () => toggle("differences"));
   draw();
 })();
