@@ -39,6 +39,10 @@ Copy this without changes, so that models can be compared.
 
 The new model then gets its own report page and its own column in the dashboard. Two or three columns are the easiest to compare, so untick the others.
 
+### If a model cannot answer the prompt
+
+Do not let another model answer for it. Add its published scores to `data/progress.csv` instead. They appear under "A year of change" on the dashboard, without ratings.
+
 ## How to read a comparison
 
 - **Start with shared tests.** Scores from the same test and set-up are the strongest basis for choosing between models.

@@ -1,0 +1,25 @@
+benchmark,measures,model,released,score,run_by,published,url
+Epoch Capabilities Index,"Overall capability, combined from many tests",Claude Opus 4.5,2025-11-24,151,Epoch AI,Dec 2026,https://epoch.ai/models/claude-opus-4-5
+Epoch Capabilities Index,"Overall capability, combined from many tests",Claude Opus 4.6,2026-02-05,156,Epoch AI,Dec 2026,https://epoch.ai/models/claude-opus-4-6
+Epoch Capabilities Index,"Overall capability, combined from many tests",Claude Opus 4.7,2026-04-16,157,Epoch AI,Dec 2026,https://epoch.ai/models/claude-opus-4-7
+Epoch Capabilities Index,"Overall capability, combined from many tests",Claude Opus 4.8,2026-05-28,160,Epoch AI,Dec 2026,https://epoch.ai/models/claude-opus-4-8
+Epoch Capabilities Index,"Overall capability, combined from many tests",Claude Opus 5,2026-07-24,164,Epoch AI,Dec 2026,https://epoch.ai/models/claude-opus-5
+Epoch Capabilities Index,"Overall capability, combined from many tests",Claude Opus 5.5,2026-09-22,168,Epoch AI,Dec 2026,https://epoch.ai/models/claude-opus-5-5
+Epoch Capabilities Index,"Overall capability, combined from many tests",Claude Opus 5.6,2026-12-21,175,Epoch AI,Dec 2026,https://epoch.ai/models/claude-opus-5-6
+Epoch Capabilities Index,"Overall capability, combined from many tests",Claude Sonnet 5.6,2026-12-21,169,Epoch AI,Dec 2026,https://epoch.ai/models/claude-sonnet-5-6
+Mystery Game Puzzles,Reasoning through an undisclosed game,Claude Opus 4.5,2025-11-24,22,Epoch AI,Dec 2026,https://epoch.ai/models/claude-opus-4-5
+Mystery Game Puzzles,Reasoning through an undisclosed game,Claude Opus 5.6,2026-12-21,98,Epoch AI,Dec 2026,https://epoch.ai/models/claude-opus-5-6
+Mystery Game Puzzles,Reasoning through an undisclosed game,Claude Sonnet 5.6,2026-12-21,86,Epoch AI,Dec 2026,https://epoch.ai/models/claude-sonnet-5-6
+Chess Puzzles,Finding the best chess move,Claude Opus 4.5,2025-11-24,14,Epoch AI,Dec 2026,https://epoch.ai/models/claude-opus-4-5
+Chess Puzzles,Finding the best chess move,Claude Opus 5.6,2026-12-21,80,Epoch AI,Dec 2026,https://epoch.ai/models/claude-opus-5-6
+Chess Puzzles,Finding the best chess move,Claude Sonnet 5.6,2026-12-21,57,Epoch AI,Dec 2026,https://epoch.ai/models/claude-sonnet-5-6
+Earthborne Rangers,Playing a long board game,Claude Opus 4.5,2025-11-24,14,Epoch AI,Dec 2026,https://epoch.ai/models/claude-opus-4-5
+Earthborne Rangers,Playing a long board game,Claude Opus 5.6,2026-12-21,100,Epoch AI,Dec 2026,https://epoch.ai/models/claude-opus-5-6
+SimpleQA Verified,Recalling facts without sources,Claude Opus 4.5,2025-11-24,46,Epoch AI,Dec 2026,https://epoch.ai/models/claude-opus-4-5
+SimpleQA Verified,Recalling facts without sources,Claude Opus 5.6,2026-12-21,89,Epoch AI,Dec 2026,https://epoch.ai/models/claude-opus-5-6
+SimpleQA Verified,Recalling facts without sources,Claude Sonnet 5.6,2026-12-21,72,Epoch AI,Dec 2026,https://epoch.ai/models/claude-sonnet-5-6
+OTIS Mock AIME,Competition mathematics,Claude Opus 4.5,2025-11-24,86,Epoch AI,Dec 2026,https://epoch.ai/models/claude-opus-4-5
+OTIS Mock AIME,Competition mathematics,Claude Opus 5.6,2026-12-21,100,Epoch AI,Dec 2026,https://epoch.ai/models/claude-opus-5-6
+OTIS Mock AIME,Competition mathematics,Claude Sonnet 5.6,2026-12-21,100,Epoch AI,Dec 2026,https://epoch.ai/models/claude-sonnet-5-6
+Vals RSI Index,Improving AI training code and tools,Claude Opus 4.5,2025-11-24,14.8,Vals AI,Dec 2026,https://www.vals.ai/models/anthropic_claude-opus-4-5-20251101
+Vals RSI Index,Improving AI training code and tools,Claude Opus 5.6,2026-12-21,43.4,Vals AI,Dec 2026,https://www.vals.ai/models/anthropic_claude-opus-5-6

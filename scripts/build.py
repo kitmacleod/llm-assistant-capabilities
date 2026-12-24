@@ -43,7 +43,7 @@ def nice_date(iso):
 
 roles, models = read("roles.csv"), read("models.csv")
 ratings, evidence = read("ratings.csv"), read("evidence.csv")
-areas, duels = read("other_areas.csv"), read("head_to_head.csv")
+areas, duels, progress = read("other_areas.csv"), read("head_to_head.csv"), read("progress.csv")
 role_ids = [r["role_id"] for r in roles]
 groups = list(dict.fromkeys(r["group"] for r in roles))
 ev = {e["evidence_id"]: e for e in evidence}
@@ -194,15 +194,55 @@ write(OUT / "coverage.md", raw(table(
     [[esc(m["name"]), *[str(sum(x["evidence_grade"] == g for x in by_model[m["model_id"]].values())) for g in GRADES]] for m in models],
     f"Number of roles, out of {len(roles)}, with each evidence grade.", " narrow")))
 
-rows = []
-for b, by in dict.fromkeys((d["benchmark"], d["run_by"]) for d in duels):
-    ds = [d for d in duels if (d["benchmark"], d["run_by"]) == (b, by)]
-    bars = "".join(
-        f'<span class="bar{" top" if float(d["score"]) == max(float(x["score"]) for x in ds) else ""}"><span>{esc(d["model"])}</span>'
-        f'<span class="rail"><i style="width:{float(d["score"])}%"></i></span><b>{float(d["score"]):.1f}%</b></span>' for d in ds)
-    rows.append([f'{esc(ds[0]["measures"])}<span class="sub">{esc(b)}</span>', bars,
-                 f'<a href="{esc(ds[0]["url"])}">{esc(ds[0]["run_by"])}</a>, {esc(ds[0]["published"])}'])
-write(OUT / "head_to_head.md", raw(table(["Test", "Score", "Run by"], rows, "Published tests taken by both models under the same set-up.")))
+
+
+def score_table(scores, caption):
+    """One row per test and tester, with a bar for each model that took it."""
+    rows = []
+    for b, by in dict.fromkeys((d["benchmark"], d["run_by"]) for d in scores):
+        ds = [d for d in scores if (d["benchmark"], d["run_by"]) == (b, by)]
+        best = max(float(d["score"]) for d in ds)
+        bars = "".join(
+            f'<span class="bar{" top" if float(d["score"]) == best else ""}"><span>{esc(d["model"])}</span>'
+            f'<span class="rail"><i style="width:{float(d["score"])}%"></i></span><b>{d["score"]}%</b></span>' for d in ds)
+        links = list(dict.fromkeys(d["url"] for d in ds))
+        source = (f'<a href="{esc(links[0])}">{esc(by)}</a>' if len(links) == 1 else
+                  f'{esc(by)}: ' + ", ".join(f'<a href="{esc(d["url"])}">{esc(d["model"].removeprefix("Claude "))}</a>' for d in ds))
+        rows.append([f'{esc(ds[0]["measures"])}<span class="sub">{esc(b)}</span>', bars, f'{source}, {esc(ds[0]["published"])}'])
+    return table(["Test", "Score", "Run by"], rows, caption)
+
+
+write(OUT / "head_to_head.md", raw(score_table(duels, "Published tests taken by both Claude Opus 5.6 and Claude Sonnet 5.6 under the same set-up.")))
+
+# A year of change: published scores only, so it can include models that have not rated themselves
+INDEX = "Epoch Capabilities Index"
+line = sorted((d for d in progress if d["benchmark"] == INDEX), key=lambda d: d["released"])
+check(line, f"progress.csv has no rows for {INDEX}")
+days = [date.fromisoformat(d["released"]).toordinal() for d in line]
+low, high = 145, 180
+check(all(low < float(d["score"]) < high for d in line), f"progress.csv: an index score is outside the chart, {low} to {high}")
+px = lambda d: (date.fromisoformat(d["released"]).toordinal() - days[0]) / (days[-1] - days[0]) * 100
+py = lambda v: (high - float(v)) / (high - low) * 100
+opus = [d for d in line if "Opus" in d["model"]]
+dots = ""
+for d in line:
+    main = d in opus
+    ends = d in (opus[0], opus[-1]) or not main
+    name = d["model"].removeprefix("Claude ") if ends else d["model"].removeprefix("Claude Opus ")
+    label = f'{esc(name)}<b>{d["score"]}</b>' if ends else esc(name)
+    kind = "" if main else " other"
+    kind += " first" if d is opus[0] else " last" if d is opus[-1] else ""
+    dots += (f'<span class="dot{kind}" style="left:{px(d):.2f}%;top:{py(d["score"]):.2f}%" title="{esc(d["model"])}: {d["score"]}, released {nice_date(d["released"])}">'
+             f'<span>{label}</span></span>')
+grid = "".join(f'<span class="tick" style="top:{py(v):.2f}%">{v}</span>' for v in (150, 160, 170))
+path = " ".join(f'{px(d):.2f},{py(d["score"]):.2f}' for d in opus)
+chart = f"""<figure class="year"><figcaption>{INDEX}, by release date. It combines many tests into one score. Each point on the line is a Claude Opus model.</figcaption>
+<div class="chart" aria-hidden="true">{grid}<div class="area"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="{path}"/></svg>{dots}</div></div>
+<div class="dates" aria-hidden="true"><span>{date.fromisoformat(line[0]["released"]):%b %Y}</span><span>{date.fromisoformat(line[-1]["released"]):%b %Y}</span></div>
+<details><summary>All scores and sources</summary>{table(["Model", "Released", "Score"], [[f'<a href="{esc(d["url"])}">{esc(d["model"])}</a>', nice_date(d["released"]), d["score"]] for d in line], f"{INDEX}, run by {esc(line[0]['run_by'])}, read {esc(line[0]['published'])}.", " narrow")}</details></figure>"""
+write(OUT / "year.md", raw(chart))
+write(OUT / "year_tests.md", raw(score_table([d for d in progress if d["benchmark"] != INDEX],
+    "Tests that both Claude Opus 4.5 and Claude Opus 5.6 took. Claude Sonnet 5.6 is shown where it has a score. Epoch does not state the reasoning settings on these pages. Vals AI ran Opus 4.5 without extended thinking.")))
 
 
 def area_table(m):
