@@ -59,33 +59,33 @@ claude-sonnet-5-6,27,2,medium,2,C,"Draft codebooks, first-pass coding, interview
 claude-sonnet-5-6,28,2,high,2,B,"Search strategies, screening drafts, structuring findings",A real citation attached to a claim it does not support; relevant studies missed,,clinb scilit
 claude-sonnet-5-6,29,3,medium,3,B,"Plain, well-structured briefs adapted to an audience",Caveats smoothed away; recommendations firmer than the evidence allows,,sci2pol overgen
 claude-sonnet-5-6,30,1,medium,1,D,"Listing perspectives, likely objections, questions to ask","A confident account of who will accept what, with no knowledge of current relationships",,
-claude-opus-4-6,1,3,high,3,A,"Exploring, reshaping and standard analyses",A type or index mismatch in a merge that gives plausible wrong numbers,,dataclaw dab-46
-claude-opus-4-6,2,3,medium,3,A,"tidyverse pipelines, ggplot2",Mixed base R and tidyverse styles; a deprecated function,,posit-r repro
-claude-opus-4-6,3,2,high,2,C,Setting up and explaining standard tests,A test whose assumptions the data violate,,repro
-claude-opus-4-6,4,3,medium,3,C,"Standard models, evaluation metrics, feature engineering",Data leakage that inflates performance with no visible error,,dataclaw
-claude-opus-4-6,5,2,medium,2,A,"Vector operations, basic raster work, xarray",A projection error that silently shifts locations,,gisagent esflow
-claude-opus-4-6,6,3,high,3,D,"Choosing a chart type, readable output",Colours that fail for colour-blind readers; a misleading dual axis,,
-claude-opus-4-6,7,3,high,3,A,"Complex queries, window functions, schema design",A query that works on a sample but times out on full data,,dab-46 dbt-46
-claude-opus-4-6,8,3,medium,3,A,"Structuring ETL, error and retry handling",A retry that duplicates rows without an error,,dbt-46
-claude-opus-4-6,9,3,medium,3,A,"Express and Fastify APIs, async patterns","Race conditions, or blocking that appears only under load",,swemulti-46
-claude-opus-4-6,10,3,high,3,A,"Project structure, packaging, command-line design",A dependency range that breaks on a minor release,,swe-46
-claude-opus-4-6,11,2,medium,2,A,"HTTP services, simple command-line tools",Goroutine leaks or deadlocks under sustained traffic,,swemulti-46
-claude-opus-4-6,12,2,medium,2,A,"Command-line tools, straightforward data processing",unsafe or unwrap used to satisfy the compiler,,swemulti-46
-claude-opus-4-6,13,3,high,3,A,"React components, CSS layout, responsive design",State bugs that appear only now and then,,vibecode-46
-claude-opus-4-6,14,2,high,2,A,"Clean layout, consistent spacing",Design that is correct but generic,,webdev-46
-claude-opus-4-6,15,2,medium,2,A,"Semantic HTML, ARIA, focus management",Passing an audit while confusing a screen-reader user,,webaccess
-claude-opus-4-6,16,3,high,3,A,"Reading code, spotting logic errors, writing tests","Tests that lock in the current behaviour, bug included",,swe-46
-claude-opus-4-6,17,3,medium,2,A,"Dockerfiles, CI/CD, Terraform structure",Permissions broader than the task needs,"All 12 set-ups in a 2026 study, including three using Opus 4.6, wrote infrastructure code with over three times as many security findings as human templates.",terminal-46 iac
-claude-opus-4-6,18,2,high,2,A,"Common web weaknesses, input validation, authentication",A less common weakness specific to your stack,,iac veracode-spring
-claude-opus-4-6,19,2,medium,2,B,"Explaining processes, reviewing concepts",A textbook relationship that does not hold in your catchment,,hydrose
-claude-opus-4-6,20,1,medium,1,A,"Explaining model structure, suggesting calibration approaches",Parameter values or set-up that are wrong in ways you cannot easily see,,hydroagent-46 esflow
-claude-opus-4-6,21,1,low,1,C,"Describing frameworks, structuring options appraisals",A missed operational or regulatory constraint,,hydrose
-claude-opus-4-6,22,2,medium,2,C,"Return periods, risk frameworks, evidence summaries",Compound or non-stationary risk underestimated,,floodjudge hydroagent-46
-claude-opus-4-6,23,2,medium,2,C,"Explaining scenarios, ensembles and uncertainty",Over-reading one model run; downscaling uncertainty misdescribed,,esflow clinb
-claude-opus-4-6,24,2,medium,2,C,"Reviewing frameworks, structuring pathways",A measure that is maladaptive through an untraced feedback,,clinb
-claude-opus-4-6,25,1,low,1,D,"Land cover classification concepts, links to policy drivers",Evidence for an intervention misdescribed where effects are local,,
-claude-opus-4-6,26,2,medium,2,A,Regression and survey analysis set-up,An endogeneity problem that invalidates the causal claim,,repro
-claude-opus-4-6,27,1,low,1,C,"Coding frameworks, thematic templates, methods literature",A framework imposed over what participants said,,qualreview
-claude-opus-4-6,28,2,medium,2,A,"Search strategies, extraction tables, narrative structure",Bias towards the more available studies,,halluhard scilit
-claude-opus-4-6,29,3,medium,3,B,"Clear structure, plain language, options framing",A correct document that misjudges the political moment,,sci2pol overgen
-claude-opus-4-6,30,1,high,1,D,Mapping positions from published sources,"Informal power, alliances and history it cannot know",,
+claude-opus-4-6,1,3,high,3,A,"pandas and numpy work, cleaning, standard tests",A default method chosen without checking its assumptions,,dataclaw dab-46
+claude-opus-4-6,2,2,high,3,A,"tidyverse, ggplot2, common packages",Deprecated arguments or the wrong package version,"Direct tests are stronger than its self-rating: best of seven models at R coding (Opus 4.5), and 91.9% of published R analyses reproduced (Opus 4.6).",posit-r repro
+claude-opus-4-6,3,2,high,2,C,"Explaining methods, setting up tests",Clustered data treated as independent; overstated significance,,repro
+claude-opus-4-6,4,3,medium,3,C,"scikit-learn pipelines, standard time-series models",Leakage through time; safe defaults left untuned,,dataclaw
+claude-opus-4-6,5,1,high,1,A,"Basic GeoPandas and Shapely, simple maps","Projections, raster alignment or band calculations handled wrongly",,gisagent esflow
+claude-opus-4-6,6,3,high,3,D,Clean charts with sensible colour and layout,Conventional chart types; axis scales and colour-blind safety,,
+claude-opus-4-6,7,3,high,3,A,"Queries, schema design, window functions",Correct queries that perform badly on large tables,,dab-46 dbt-46
+claude-opus-4-6,8,3,medium,3,A,"Airflow and Prefect structure, repeatable tasks, basic validation","Retries, backfills and secrets specific to your infrastructure",,dbt-46
+claude-opus-4-6,9,3,medium,3,A,"Express and Fastify routes, TypeScript types",Errors in async code that are never handled,,swemulti-46
+claude-opus-4-6,10,3,high,3,A,"Project layout, packaging, command-line design",Dependency and release choices that do not match your CI,,swe-46
+claude-opus-4-6,11,2,medium,2,A,"Readable code, goroutines and channels, standard library",Misused context cancellation; subtle race conditions,,swemulti-46
+claude-opus-4-6,12,2,medium,2,A,"Ownership, basic traits, serde",Unidiomatic workarounds; subtly unsound unsafe blocks,,swemulti-46
+claude-opus-4-6,13,3,medium,3,A,"React components, CSS layout, state management",Breaks at unusual screen sizes; outdated build tooling,,vibecode-46
+claude-opus-4-6,14,2,medium,2,A,"Reasonable layouts, consistent spacing, applying a design system",Competent but generic design,,webdev-46
+claude-opus-4-6,15,2,medium,2,A,"Semantic HTML, ARIA roles, keyboard navigation",Focus traps and announcement order that need manual testing,,webaccess
+claude-opus-4-6,16,3,high,3,A,"Spotting logic errors, suggesting test cases",Bugs that surface only under concurrency or at scale,,swe-46
+claude-opus-4-6,17,2,medium,2,A,"Terraform structure, Docker, CI/CD, shell scripts",Clashes with your existing permissions and networking,,terminal-46 iac
+claude-opus-4-6,18,2,medium,2,A,"Common web weaknesses, input validation, threat modelling",Subtle authorisation flaws and supply-chain risks,,iac veracode-spring
+claude-opus-4-6,19,2,medium,2,B,"Water balance, rainfall-runoff processes, terminology",Parameter ranges that are wrong for your catchment,,hydrose
+claude-opus-4-6,20,1,medium,1,A,"Describing model concepts, simple conceptual models",Plausible but wrong parameters; poor judgement of calibration,,hydroagent-46 esflow
+claude-opus-4-6,21,2,medium,2,C,"Structuring supply-demand analyses, describing frameworks",Regulatory or institutional limits specific to your area,,hydrose
+claude-opus-4-6,22,2,medium,2,C,"Frequency analysis concepts, risk frameworks",Misapplied extreme value distributions; understated tail uncertainty,,floodjudge hydroagent-46
+claude-opus-4-6,23,2,medium,2,C,"Explaining scenarios, IPCC findings, downscaling",Ensemble ranges given without saying models are not independent,,esflow clinb
+claude-opus-4-6,24,2,low,2,C,"Framing options, summarising literature",A convincing framework that misses local feasibility,,clinb
+claude-opus-4-6,25,1,medium,1,D,"Literature summaries, land cover concepts",Classification schemes confused; drivers of change misdescribed,,
+claude-opus-4-6,26,2,medium,2,A,"Regression design, survey analysis, causal methods",A design with a subtle endogeneity or measurement problem,,repro
+claude-opus-4-6,27,2,medium,2,C,"Coding frameworks, interview guides",Structure imposed too early; thematic analysis used by default,,qualreview
+claude-opus-4-6,28,3,medium,2,A,"Structuring reviews, summarising mixed evidence",Missed grey literature; study quality misjudged,"A 2026 test found a hallucination rate of about 30% for Opus 4.5 with web search. Other studies report incomplete extraction.",halluhard scilit
+claude-opus-4-6,29,3,medium,3,B,"Clear structure, plain language, options and recommendations",House style and political register missed,,sci2pol overgen
+claude-opus-4-6,30,1,high,1,D,Listing stakeholders and considerations,Who holds power and what is politically feasible,,

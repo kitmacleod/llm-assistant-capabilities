@@ -25,6 +25,7 @@ No Python packages are needed. Before each render, `scripts/build.py` checks the
 | `data/other_areas.csv` | Strong and weak areas beyond the 30 roles |
 | `data/head_to_head.csv` | Tests taken by more than one model |
 | `data/progress.csv` | Scores over the past year, including models that have not rated themselves |
+| `data/repeat_runs.csv` | Ratings from an earlier run of the same model, to show how much they vary |
 | `data/summaries/` | A short summary for each model, and one comparing them |
 | `data/answers/` | Each model's unedited answer to the prompt |
 

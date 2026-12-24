@@ -44,6 +44,7 @@ def nice_date(iso):
 roles, models = read("roles.csv"), read("models.csv")
 ratings, evidence = read("ratings.csv"), read("evidence.csv")
 areas, duels, progress = read("other_areas.csv"), read("head_to_head.csv"), read("progress.csv")
+repeats = read("repeat_runs.csv")
 role_ids = [r["role_id"] for r in roles]
 groups = list(dict.fromkeys(r["group"] for r in roles))
 ev = {e["evidence_id"]: e for e in evidence}
@@ -214,6 +215,19 @@ def score_table(scores, caption):
 
 
 write(OUT / "head_to_head.md", raw(score_table(duels, "Published tests taken by both Claude Opus 5.6 and Claude Sonnet 5.6 under the same set-up.")))
+
+# The same model asked twice: roles where either rating moved
+rows = []
+for r in repeats:
+    where = f"repeat_runs.csv, {r['model_id']}, role {r['role_id']}"
+    check(r["model_id"] in by_model and r["role_id"] in role_ids, f"{where}: unknown model or role")
+    now = by_model[r["model_id"]][r["role_id"]]
+    pair = lambda k: (int(r[k]), now[k])
+    if len(set(pair("self_rating"))) > 1 or len(set(pair("adjusted_rating"))) > 1:
+        show = lambda k: " then ".join(str(v) for v in dict.fromkeys(pair(k)))
+        rows.append([esc(next(x["role"] for x in roles if x["role_id"] == r["role_id"])), show("self_rating"), show("adjusted_rating")])
+write(OUT / "repeat.md", raw(table(["Role", "Self-rating", "Adjusted rating"], rows,
+    "Claude Opus 4.6, medium effort, asked twice on 24 December 2026. Only roles where a rating moved are shown.", " narrow")))
 
 # A year of change: published scores only, so it can include models that have not rated themselves
 INDEX = "Epoch Capabilities Index"

@@ -28,6 +28,12 @@ Copy this without changes, so that models can be compared.
 
 {{< include _generated/prompt.md >}}
 
+### Set up a clean chat in Claude
+
+- **Memory off:** outside any project, open a new chat and choose the ghost icon at the top right. [Incognito chats](https://support.claude.com/en/articles/12260368-use-incognito-chats) do not use Claude's memory, but they can still see your personal preferences.
+- **Web search off:** on the web or desktop, open the "+" menu by the message box and click "Web search" to remove the tick. On Android, use "+", then "More" if you need it. On an iPhone, go to Settings, then Capabilities.
+- **No web search switch?** Newer versions of Claude do not have one. Record that when you add the model. [Anthropic's web search guide](https://support.claude.com/en/articles/10684626-enable-and-use-web-search) has the current steps, checked here on 24 December 2026.
+
 ## Add a model
 
 1. Run the prompt above in a fresh conversation, with memory and web search off. Note the effort level if you can choose one, in the `setting` column of `data/models.csv`. Save the unedited answer as `data/answers/<model_id>.txt`.
@@ -49,13 +55,21 @@ Do not let another model answer for it. Add its published scores to `data/progre
 - **Treat ratings as advice on checking.** They have only four levels, so equal ratings can hide a real gap.
 - **Check what supports a difference.** Without a direct test, a gap may show only that one model is more modest than another.
 
+## The same model, asked twice
+
+Claude Opus 4.6 was given the same prompt twice on the same day. Six of its 30 self-ratings moved by one level, three up and three down. After checking the evidence, three ratings still differed.
+
+{{< include _generated/repeat.md >}}
+
+The first run had memory and web search on. The second was an incognito chat, so some of the movement may come from that. The dashboard uses the second run. Both answers are published: [first run](data/answers/claude-opus-4-6-first-run.txt) and [second run](data/answers/claude-opus-4-6.txt).
+
 ## Limits
 
 - Claude Opus 5.6 rated itself, and judged the evidence for itself and the other models. Asking a different LLM to regrade the evidence would be a useful check.
 - The self-ratings were written before searching, but the models' training includes discussion of some benchmarks.
-- Each model answered once. A second run could give slightly different ratings.
+- Opus 5.6 and Sonnet 5.6 answered once each. A second run could move several ratings by one level, as it did for Opus 4.6.
 - Claude Sonnet 5.6 answered inside Claude Code, which adds its own instructions, not in a bare chat.
-- Claude Opus 4.6 answered at medium effort, with memory and web search on. Its self-ratings are less comparable with the others, and most published tests of it used a higher effort.
+- Claude Opus 4.6 answered at medium effort, in an incognito chat where web search was not switched off. Most published tests of it used a higher effort.
 - Some papers were too long to read in full, so their appendices may hold details that were missed.
 - One relevant paper, Wilby (2025) on using ChatGPT for climate risk and adaptation assessment, could not be opened and had no influence.
 - Published tests measure narrow tasks. A log of your own corrections is better evidence about your own work.
