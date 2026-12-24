@@ -43,7 +43,8 @@ def nice_date(iso):
 
 roles, models = read("roles.csv"), read("models.csv")
 ratings, evidence = read("ratings.csv"), read("evidence.csv")
-areas, duels = read("other_areas.csv"), read("head_to_head.csv")
+areas, duels, progress = read("other_areas.csv"), read("head_to_head.csv"), read("progress.csv")
+repeats = read("repeat_runs.csv")
 role_ids = [r["role_id"] for r in roles]
 groups = list(dict.fromkeys(r["group"] for r in roles))
 ev = {e["evidence_id"]: e for e in evidence}
@@ -106,7 +107,8 @@ def write(path, text):
 
 
 def source_line(m):
-    return f'{esc(m["name"])} (<code>{esc(m["api_name"])}</code>), {nice_date(m["assessed_on"])}'
+    setting = f', {esc(m["setting"])}' if m["setting"] else ""
+    return f'{esc(m["name"])} (<code>{esc(m["api_name"])}</code>){setting}, {nice_date(m["assessed_on"])}'
 
 
 # Landing page -----------------------------------------------------------------
@@ -151,7 +153,7 @@ shown = "".join(f'<label><input type="checkbox" value="{m["model_id"]}" checked>
 
 def tally(n):
     return "".join(
-        f'<span data-m="{m["model_id"]}"><b>{sum(r["adjusted_rating"] == n for r in by_model[m["model_id"]].values())}</b> {esc(m["name"])}</span>'
+        f'<span data-m="{m["model_id"]}"><b>{sum(r["adjusted_rating"] == n for r in by_model[m["model_id"]].values())}</b> {esc(m["name"].removeprefix("Claude "))}</span>'
         for m in models)
 
 
@@ -160,7 +162,7 @@ buttons = "".join(
     for n in (4, 3, 2, 1))
 scale = "".join(f"<span>{LEVELS[n]}</span>" for n in (1, 2, 3, 4))
 heads = "".join(
-    f'<th scope="col" data-m="{m["model_id"]}"><a href="models/{m["model_id"]}.html">{esc(m["name"])}</a><span class="when">{nice_date(m["assessed_on"])}</span>'
+    f'<th scope="col" data-m="{m["model_id"]}"><a href="models/{m["model_id"]}.html">{esc(m["name"])}</a><span class="when">{esc(m["setting"].capitalize()) + "<br>" if m["setting"] else ""}{nice_date(m["assessed_on"])}</span>'
     f'<span class="scale" aria-hidden="true">{scale}</span></th><th scope="col" class="grade" data-m="{m["model_id"]}"><abbr title="Evidence grade, A to D">Evid.</abbr></th>'
     for m in models)
 compare = '<button type="button" id="differences" aria-pressed="false">Highlight differences</button>' if len(models) > 1 else ""
@@ -194,15 +196,68 @@ write(OUT / "coverage.md", raw(table(
     [[esc(m["name"]), *[str(sum(x["evidence_grade"] == g for x in by_model[m["model_id"]].values())) for g in GRADES]] for m in models],
     f"Number of roles, out of {len(roles)}, with each evidence grade.", " narrow")))
 
+
+
+def score_table(scores, caption):
+    """One row per test and tester, with a bar for each model that took it."""
+    rows = []
+    for b, by in dict.fromkeys((d["benchmark"], d["run_by"]) for d in scores):
+        ds = [d for d in scores if (d["benchmark"], d["run_by"]) == (b, by)]
+        best = max(float(d["score"]) for d in ds)
+        bars = "".join(
+            f'<span class="bar{" top" if float(d["score"]) == best else ""}"><span>{esc(d["model"])}</span>'
+            f'<span class="rail"><i style="width:{float(d["score"])}%"></i></span><b>{d["score"]}%</b></span>' for d in ds)
+        links = list(dict.fromkeys(d["url"] for d in ds))
+        source = (f'<a href="{esc(links[0])}">{esc(by)}</a>' if len(links) == 1 else
+                  f'{esc(by)}: ' + ", ".join(f'<a href="{esc(d["url"])}">{esc(d["model"].removeprefix("Claude "))}</a>' for d in ds))
+        rows.append([f'{esc(ds[0]["measures"])}<span class="sub">{esc(b)}</span>', bars, f'{source}, {esc(ds[0]["published"])}'])
+    return table(["Test", "Score", "Run by"], rows, caption)
+
+
+write(OUT / "head_to_head.md", raw(score_table(duels, "Published tests taken by both Claude Opus 5.6 and Claude Sonnet 5.6 under the same set-up.")))
+
+# The same model asked twice: roles where either rating moved
 rows = []
-for b, by in dict.fromkeys((d["benchmark"], d["run_by"]) for d in duels):
-    ds = [d for d in duels if (d["benchmark"], d["run_by"]) == (b, by)]
-    bars = "".join(
-        f'<span class="bar{" top" if float(d["score"]) == max(float(x["score"]) for x in ds) else ""}"><span>{esc(d["model"])}</span>'
-        f'<span class="rail"><i style="width:{float(d["score"])}%"></i></span><b>{float(d["score"]):.1f}%</b></span>' for d in ds)
-    rows.append([f'{esc(ds[0]["measures"])}<span class="sub">{esc(b)}</span>', bars,
-                 f'<a href="{esc(ds[0]["url"])}">{esc(ds[0]["run_by"])}</a>, {esc(ds[0]["published"])}'])
-write(OUT / "head_to_head.md", raw(table(["Test", "Score", "Run by"], rows, "Published tests taken by both models under the same set-up.")))
+for r in repeats:
+    where = f"repeat_runs.csv, {r['model_id']}, role {r['role_id']}"
+    check(r["model_id"] in by_model and r["role_id"] in role_ids, f"{where}: unknown model or role")
+    now = by_model[r["model_id"]][r["role_id"]]
+    pair = lambda k: (int(r[k]), now[k])
+    if len(set(pair("self_rating"))) > 1 or len(set(pair("adjusted_rating"))) > 1:
+        show = lambda k: " then ".join(str(v) for v in dict.fromkeys(pair(k)))
+        rows.append([esc(next(x["role"] for x in roles if x["role_id"] == r["role_id"])), show("self_rating"), show("adjusted_rating")])
+write(OUT / "repeat.md", raw(table(["Role", "Self-rating", "Adjusted rating"], rows,
+    "Claude Opus 4.6, medium effort, asked twice on 24 December 2026. Only roles where a rating moved are shown.", " narrow")))
+
+# A year of change: published scores only, so it can include models that have not rated themselves
+INDEX = "Epoch Capabilities Index"
+line = sorted((d for d in progress if d["benchmark"] == INDEX), key=lambda d: d["released"])
+check(line, f"progress.csv has no rows for {INDEX}")
+days = [date.fromisoformat(d["released"]).toordinal() for d in line]
+low, high = 145, 180
+check(all(low < float(d["score"]) < high for d in line), f"progress.csv: an index score is outside the chart, {low} to {high}")
+px = lambda d: (date.fromisoformat(d["released"]).toordinal() - days[0]) / (days[-1] - days[0]) * 100
+py = lambda v: (high - float(v)) / (high - low) * 100
+opus = [d for d in line if "Opus" in d["model"]]
+dots = ""
+for d in line:
+    main = d in opus
+    ends = d in (opus[0], opus[-1]) or not main
+    name = d["model"].removeprefix("Claude ") if ends else d["model"].removeprefix("Claude Opus ")
+    label = f'{esc(name)}<b>{d["score"]}</b>' if ends else esc(name)
+    kind = "" if main else " other"
+    kind += " first" if d is opus[0] else " last" if d is opus[-1] else ""
+    dots += (f'<span class="dot{kind}" style="left:{px(d):.2f}%;top:{py(d["score"]):.2f}%" title="{esc(d["model"])}: {d["score"]}, released {nice_date(d["released"])}">'
+             f'<span>{label}</span></span>')
+grid = "".join(f'<span class="tick" style="top:{py(v):.2f}%">{v}</span>' for v in (150, 160, 170))
+path = " ".join(f'{px(d):.2f},{py(d["score"]):.2f}' for d in opus)
+chart = f"""<figure class="year"><figcaption>{INDEX}, by release date. It combines many tests into one score. Each point on the line is a Claude Opus model.</figcaption>
+<div class="chart" aria-hidden="true">{grid}<div class="area"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="{path}"/></svg>{dots}</div></div>
+<div class="dates" aria-hidden="true"><span>{date.fromisoformat(line[0]["released"]):%b %Y}</span><span>{date.fromisoformat(line[-1]["released"]):%b %Y}</span></div>
+<details><summary>All scores and sources</summary>{table(["Model", "Released", "Score"], [[f'<a href="{esc(d["url"])}">{esc(d["model"])}</a>', nice_date(d["released"]), d["score"]] for d in line], f"{INDEX}, run by {esc(line[0]['run_by'])}, read {esc(line[0]['published'])}.", " narrow")}</details></figure>"""
+write(OUT / "year.md", raw(chart))
+write(OUT / "year_tests.md", raw(score_table([d for d in progress if d["benchmark"] != INDEX],
+    "Tests that both Claude Opus 4.5 and Claude Opus 5.6 took. Claude Opus 4.6 and Claude Sonnet 5.6 are shown where they have a score. Epoch does not state the reasoning settings on these pages. Vals AI ran Opus 4.5 without extended thinking.")))
 
 
 def area_table(m):
@@ -226,8 +281,9 @@ write(OUT / "evidence.md", raw(table(
       esc(e["result"]) + (f'<span class="sub">{esc(e["note"])}</span>' if e["note"] else ""), esc(e["published"]), esc(e["run_by"])] for e in evidence],
     "Published tests used in the ratings. Each row names the model that was tested, which is often older than the model being rated.")))
 write(OUT / "models.md", raw(table(
-    ["Model", "Made by", "Assessed", "Prompt"],
-    [[f'<a href="models/{m["model_id"]}.html">{esc(m["name"])}</a>', esc(m["maker"]), nice_date(m["assessed_on"]), esc(m["prompt_version"])] for m in models],
+    ["Model", "Made by", "Assessed", "Prompt", "Set-up"],
+    [[f'<a href="models/{m["model_id"]}.html">{esc(m["name"])}</a>', esc(m["maker"]), nice_date(m["assessed_on"]), esc(m["prompt_version"]),
+      esc(". ".join(x for x in (m["setting"].capitalize(), m["conditions"]) if x)) or "Web search off. Effort not recorded"] for m in models],
     "Models assessed so far.")))
 prompt = (ROOT / "assets/self-assessment-prompt.txt").read_text(encoding="utf-8").strip()
 write(OUT / "prompt.md", f"````{{.markdown .prompt}}\n{prompt}\n````\n")
@@ -249,7 +305,7 @@ page-layout: full
 <!-- Built by scripts/build.py. Edit the files in data/ instead. -->
 
 ::: {{.assessed}}
-Model: **{m['name']}** (`{m['api_name']}`), made by {m['maker']}. Assessed {nice_date(m['assessed_on'])} with prompt {m['prompt_version']}. {m['assessed_by']}. [Read its original answer](../data/answers/{m['model_id']}.txt).
+Model: **{m['name']}** (`{m['api_name']}`){', ' + m['setting'] if m['setting'] else ''}, made by {m['maker']}. Assessed {nice_date(m['assessed_on'])} with prompt {m['prompt_version']}. {m['assessed_by']}. {m['conditions'] + '. ' if m['conditions'] else ''}[Read its original answer](../data/answers/{m['model_id']}.txt).
 :::
 
 ## Summary

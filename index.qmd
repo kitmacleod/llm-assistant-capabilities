@@ -14,6 +14,8 @@ resources:
 
 ::: {.lede}
 Thirty kinds of work, rated by each model for itself and then adjusted against published tests. The further right the line runs, the more you can hand over.
+
+Two models can share a rating and still differ in ability. [The test scores](#a-year-of-change) show how far apart they are.
 :::
 
 {{< include _generated/log.md >}}
@@ -22,13 +24,27 @@ Thirty kinds of work, rated by each model for itself and then adjusted against p
 
 {{< include data/summaries/comparison.md >}}
 
-Each model has its own report: [Claude Opus 5.6](models/claude-opus-5-6.qmd) and [Claude Sonnet 5.6](models/claude-sonnet-5-6.qmd).
+Each model has its own report: [Claude Opus 5.6](models/claude-opus-5-6.qmd), [Claude Sonnet 5.6](models/claude-sonnet-5-6.qmd) and [Claude Opus 4.6](models/claude-opus-4-6.qmd).
+
+## A year of change
+
+Claude Opus 4.5 came out in November 2025. It has no ratings here because it has not answered the prompt. The oldest model with ratings is Claude Opus 4.6, from February 2026. Published scores cover the whole period.
+
+{{< include _generated/year.md >}}
+
+- **Opus gained 24 points in 13 months.** The gap between Opus 5.6 and Sonnet 5.6 is 6 points.
+- **Sonnet 5.6 scores about the same as Opus 5.5**, the best Opus until 21 December. A four-level scale can hardly separate Opus 5.6 from a model that close behind it.
+- **Points are not percentages.** Epoch sets the scale so that Claude 3.5 Sonnet is 130 and GPT-5 is 150. The scores are estimates, and gaps of a few points may not be real.
+
+{{< include _generated/year_tests.md >}}
+
+**No like-for-like software engineering test was found for the whole year.** The coding tests used for the newest models list no score for Opus 4.5. The nearest is Epoch's [MirrorCode](https://epoch.ai/benchmarks/mirrorcode), which asks a model to rebuild whole programs without seeing their source. Scores rose from 43% for [Opus 4.7](https://epoch.ai/models/claude-opus-4-7) in April 2026 to 96% for [Opus 5.5](https://epoch.ai/models/claude-opus-5-5) in September.
 
 ## Where the ratings differ
 
 {{< include _generated/differences.md >}}
 
-## The same tests, side by side
+## Opus 5.6 and Sonnet 5.6 on the same tests
 
 Scores separate the models more finely than ratings do. Compare scores within a row, not between rows.
 

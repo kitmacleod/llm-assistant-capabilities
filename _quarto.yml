@@ -44,6 +44,8 @@ website:
             href: models/claude-opus-5-6.qmd
           - text: Claude Sonnet 5.6
             href: models/claude-sonnet-5-6.qmd
+          - text: Claude Opus 4.6
+            href: models/claude-opus-4-6.qmd
       - text: Other strengths
         href: strengths.qmd
       - text: Evidence
@@ -53,12 +55,17 @@ website:
   page-footer:
     left: |
       Kit Macleod, with Claude Opus 5.6. Text and data: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/){rel="license"}.
+    center: "Visits are counted with [GoatCounter](https://www.goatcounter.com/help/privacy), without cookies."
     right: |
       [Data and source on GitHub](https://github.com/kitmacleod/llm-assistant-capabilities)
 
 format:
   html:
-    theme: [cosmo, assets/theme.scss]
+    # Visitors start with the light or dark setting of their device, and can switch.
+    theme:
+      light: [cosmo, assets/theme.scss, assets/light.scss]
+      dark: [cosmo, assets/theme.scss, assets/dark.scss]
+    respect-user-color-scheme: true
     css: assets/fonts.css
     html-table-processing: none
     canonical-url: true

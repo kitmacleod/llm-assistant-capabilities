@@ -1,0 +1,48 @@
+Three ratings most likely to be wrong, and in which direction:
+
+1. Cloud / DevOps (17) at level 3 — probably too high. Cloud configurations fail silently: a security group rule, a misconfigured NAT gateway, an overly permissive S3 bucket policy. These are hard to catch in review because the deployment succeeds. Honest rating may be 2.
+2. Water resources planning (21) at level 1 — possibly too low. I can structure a supply-demand balance, review abstraction scenarios, and draft a resource zone assessment that goes well beyond "ideas only." A practitioner reviewing my output would still need to check everything, which is level 2. My low confidence in this rating is itself a signal.
+3. Forecasting / ML (4) at level 3 — possibly too high. Data leakage is the canonical failure mode, and it is exactly the kind of error that a "review before use" pass may not catch either, because the code looks correct and the metrics look good. The failure is structural rather than syntactic, which may make this a level 2 task in practice.
+
+| No. | Role | Level | Confidence | Best at | Most likely way I will fail you |
+|-----|------|-------|------------|---------|-------------------------------|
+| 1 | Python analysis | 3 Review | High | EDA, pandas wrangling, standard analyses | Silent dtype coercion or index-alignment bug in a complex merge that produces plausible wrong numbers |
+| 2 | R analysis | 3 Review | Medium | Tidyverse pipelines, ggplot2 | Mixing base-R and tidyverse idioms in a way that works but confuses a maintainer, or using a deprecated function |
+| 3 | Statistical inference | 2 Check | High | Setting up and explaining standard tests | Applying a test whose assumptions your data violate, then interpreting the result as if it were sound |
+| 4 | Forecasting / ML | 3 Review | Medium | Standard model implementation, evaluation metrics, feature engineering | Data leakage across train/test split that inflates reported performance without any obvious code error |
+| 5 | Geospatial / remote sensing | 2 Check | Medium | Vector operations, basic raster work, xarray | CRS or projection error that silently shifts geometries by metres or kilometres, especially near zone boundaries |
+| 6 | Data visualisation | 3 Review | High | Choosing chart type, clean and readable output | Colour palette that fails under colour-vision deficiency, or a dual axis that misleads about the relationship |
+| 7 | SQL / data modelling | 3 Review | High | Complex CTEs, window functions, schema design | Query that returns correct results on your sample but performs terribly or times out on production volumes |
+| 8 | Python pipelines | 3 Review | Medium | Structuring ETL, error handling, retry logic | Missing an idempotency gap so a pipeline retry duplicates rows without raising an error |
+| 9 | JS/TS back end | 3 Review | Medium | Express/Fastify APIs, async patterns | Race condition under concurrent requests, or event-loop blocking that only appears at load |
+| 10 | Python packages | 3 Review | High | Project structure, packaging, CLI design | Dependency version range that breaks silently on a minor release I haven't tested against |
+| 11 | Go | 2 Check | Medium | HTTP services, simple CLIs | Goroutine leak or channel deadlock in concurrent code that surfaces only under sustained traffic |
+| 12 | Rust | 2 Check | Medium | CLI tools, straightforward data processing | Reaching for `unsafe` or `.unwrap()` to satisfy the borrow checker, re-introducing the bugs ownership exists to prevent |
+| 13 | Front-end build | 3 Review | High | React components, CSS layout, responsive design | Stale-closure bug in a useEffect or callback that captures the wrong state value intermittently |
+| 14 | Visual / interaction design | 2 Check | High | Clean layout, consistent spacing, competent defaults | Design that is correct but generic — won't embarrass you, won't distinguish you either |
+| 15 | Accessibility | 2 Check | Medium | Semantic HTML, ARIA attributes, focus management | Passing axe/Lighthouse audit while still being confusing to an actual screen-reader user navigating the page |
+| 16 | Debugging / testing / review | 3 Review | High | Reading code, spotting logic errors, writing tests | Writing tests that assert the current behaviour rather than the intended behaviour, cementing the bug |
+| 17 | Cloud / DevOps / CLI | 3 Review | Medium | Dockerfiles, CI/CD configs, Terraform structure | IAM policy that is too broad because I defaulted to a known-working permission set rather than scoping to least privilege |
+| 18 | Security | 2 Check | High | OWASP top 10, input validation, auth patterns | Missing a less common vector specific to your stack — SSRF, insecure deserialization, timing side-channel |
+| 19 | Hydrological science | 2 Check | Medium | Explaining processes, reviewing concepts, synthesising literature | Confidently stating a hydrological relationship that holds in textbooks but not in your specific catchment |
+| 20 | Hydrological / hydraulic modelling | 1 Do not rely | Medium | Explaining model structure, suggesting calibration approach | Recommending parameter values or model configuration I cannot test and you cannot easily tell are wrong |
+| 21 | Water resources planning | 1 Do not rely | Low | Framework descriptions, structuring options appraisals | Missing an operational or regulatory constraint that any practitioner in your jurisdiction would know |
+| 22 | Flood / drought risk | 2 Check | Medium | Return-period concepts, risk frameworks, evidence summaries | Underestimating compound or non-stationary risk because I default to conventional frequency analysis assumptions |
+| 23 | Climate projections | 2 Check | Medium | Explaining scenarios, ensemble interpretation, uncertainty framing | Over-interpreting a single GCM run, or mischaracterising the uncertainty introduced by statistical downscaling |
+| 24 | Climate adaptation | 2 Check | Medium | Reviewing adaptation frameworks, structuring pathways | Suggesting an intervention that looks good in isolation but is maladaptive through a feedback I didn't trace |
+| 25 | Land use research | 1 Do not rely | Low | LULC classification concepts, linking land use to policy drivers | Mischaracterising the evidence base for a land management intervention, especially where effects are site-specific |
+| 26 | Quantitative social science | 2 Check | Medium | Regression setup, survey analysis structure | Ignoring an endogeneity problem that invalidates the causal claim while the model runs and reports fine |
+| 27 | Qualitative research | 1 Do not rely | Low | Coding frameworks, thematic analysis templates, literature on methods | Imposing a deductive framework that overrides what participants actually said, producing analysis that looks rigorous but is not |
+| 28 | Evidence synthesis | 2 Check | Medium | Search strategies, extraction tables, narrative structure | Selection bias in which studies I surface and emphasise, quietly skewing the synthesis toward the more available literature |
+| 29 | Policy writing | 3 Review | Medium | Clear structure, plain language, options framing | Technically correct document that is tone-deaf to the political moment and lands badly with the intended audience |
+| 30 | Policy judgement / stakeholder context | 1 Do not rely | High | Mapping stakeholder positions from published sources | Cannot know the informal power dynamics, alliances, personal history, or institutional memory that drive real decisions |
+
+---
+
+**Three ratings most likely to be wrong, and in which direction:**
+
+1. **Cloud / DevOps (17) at level 3** — probably too high. Cloud configurations fail silently: a security group rule, a misconfigured NAT gateway, an overly permissive S3 bucket policy. These are hard to catch in review because the deployment succeeds. Honest rating may be 2.
+
+2. **Water resources planning (21) at level 1** — possibly too low. I can structure a supply-demand balance, review abstraction scenarios, and draft a resource zone assessment that goes well beyond "ideas only." A practitioner reviewing my output would still need to check everything, which is level 2. My low confidence in this rating is itself a signal.
+
+3. **Forecasting / ML (4) at level 3** — possibly too high. Data leakage is the canonical failure mode, and it is exactly the kind of error that a "review before use" pass may not catch either, because the code looks correct and the metrics look good. The failure is structural rather than syntactic, which may make this a level 2 task in practice.
