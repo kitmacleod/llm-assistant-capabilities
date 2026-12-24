@@ -24,7 +24,8 @@ No Python packages are needed. Before each render, `scripts/build.py` checks the
 | `data/evidence.csv` | Published tests: model tested, result, date, who ran it and link |
 | `data/other_areas.csv` | Strong and weak areas beyond the 30 roles |
 | `data/head_to_head.csv` | Tests taken by more than one model |
-| `data/summaries/` | A short written summary for each model |
+| `data/summaries/` | A short summary for each model, and one comparing them |
+| `data/answers/` | Each model's unedited answer to the prompt |
 
 To add a model, follow [the steps on the Method page](method.qmd#add-a-model).
 

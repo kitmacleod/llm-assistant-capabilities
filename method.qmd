@@ -30,18 +30,27 @@ Copy this without changes, so that models can be compared.
 
 ## Add a model
 
-1. Run the prompt above in a fresh conversation and keep the answer unedited.
+1. Run the prompt above in a fresh conversation. Save the unedited answer as `data/answers/<model_id>.txt`.
 2. Add one row to `data/models.csv`, with the exact model name and the date.
 3. Add 30 rows to `data/ratings.csv`, one for each role. Add any new sources to `data/evidence.csv`.
-4. Optionally, add a short summary as `data/summaries/<model_id>.md`, and other strengths to `data/other_areas.csv`.
-5. Run `quarto render`. It stops and names the problem if a role, grade or source is missing.
+4. Add a short summary as `data/summaries/<model_id>.md`, and update `data/summaries/comparison.md`.
+5. Add the model to the Reports menu in `_quarto.yml`.
+6. Run `quarto render`. It stops and names the problem if a role, grade or source is missing.
 
-The new model then gets its own report page, and the dashboard can show it alone or against another model.
+The new model then gets its own report page and its own column in the dashboard. Two or three columns are the easiest to compare, so untick the others.
+
+## How to read a comparison
+
+- **Start with shared tests.** Scores from the same test and set-up are the strongest basis for choosing between models.
+- **Treat ratings as advice on checking.** They have only four levels, so equal ratings can hide a real gap.
+- **Check what supports a difference.** Without a direct test, a gap may show only that one model is more modest than another.
 
 ## Limits
 
-- Claude Opus 5.6 rated itself and also judged the evidence. Asking a different LLM to regrade the evidence would be a useful check.
-- The self-ratings were written before searching, but the model's training includes discussion of some benchmarks.
+- Claude Opus 5.6 rated itself, and judged the evidence for both itself and Claude Sonnet 5.6. Asking a different LLM to regrade the evidence would be a useful check.
+- The self-ratings were written before searching, but the models' training includes discussion of some benchmarks.
+- Each model answered once. A second run could give slightly different ratings.
+- Claude Sonnet 5.6 answered inside Claude Code, which adds its own instructions, not in a bare chat.
 - Some papers were too long to read in full, so their appendices may hold details that were missed.
 - One relevant paper, Wilby (2025) on using ChatGPT for climate risk and adaptation assessment, could not be opened and had no influence.
 - Published tests measure narrow tasks. A log of your own corrections is better evidence about your own work.

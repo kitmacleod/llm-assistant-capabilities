@@ -66,9 +66,12 @@ table.data {
   h1.title { font-size: clamp(2rem, 4.6vw, 3.3rem); font-weight: 720; line-height: 1.08; max-width: 18ch; margin: 1.5rem 0 0.8rem; }
   .lede { margin-top: 0.9rem; } .lede p { font-size: 1.15rem; max-width: 38rem; }
 }
-.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.8rem; margin: 1.6rem 0 1rem;
-  select { font: inherit; font-weight: 600; color: $ink; background: #fff; border: 1.5px solid $ink; border-radius: 3px; padding: 0.3rem 0.5rem; max-width: 100%; }
-  .only, .when { color: $quiet; font-size: 0.92rem; } }
+.controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.7rem 1.5rem; margin: 1.6rem 0 1rem;
+  fieldset { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1.2rem; }
+  legend { float: none; width: auto; font-size: 1rem; margin: 0; padding: 0; display: contents; }
+  label { font-weight: 600; } input { width: 1.05rem; height: 1.05rem; accent-color: $water; vertical-align: -0.12rem; margin-right: 0.2rem; } }
+#differences { font: inherit; font-weight: 600; color: $ink; background: #fff; border: 1.5px solid $ink; border-radius: 3px; padding: 0.35rem 0.8rem;
+  &[aria-pressed="true"] { background: $water; border-color: $water; color: #fff; } &:disabled { color: $quiet; border-color: $rule; } }
 .filters { display: grid; grid-template-columns: repeat(4, 1fr); border: 1.5px solid $ink; border-radius: 3px; overflow: hidden;
   button { appearance: none; border: 0; border-left: 1px solid $rule; background: #fff; color: $ink; text-align: left; padding: 0.7rem 0.9rem; line-height: 1.3;
     &:first-child { border-left: 0; }
@@ -76,20 +79,27 @@ table.data {
     &[aria-pressed="true"] { background: $water; color: #fff; }
     &:disabled { color: $quiet; background: #f4f7f8; }
     &:focus-visible { outline-offset: -4px; }
-    b, span { display: block; } b span { display: inline; }
-    > span { font-size: 0.85rem; } } }
+    vertical-align: top;
+    .name, .means, .tally span { display: block; } .means { font-size: 0.85rem; min-height: 2.6em; }
+    .tally span { padding-left: 1.6rem; text-indent: -1.6rem; } .tally { display: block; margin-top: 0.4rem; font-size: 0.88rem; font-variant-numeric: tabular-nums; b { display: inline-block; min-width: 1.6rem; text-indent: 0; } [hidden] { display: none; } } } }
 
 /* The log: a borehole record, with each area of work as a stratum */
-.borehole { width: 100%; margin-top: 1.4rem; border-collapse: collapse; font-size: 0.94rem; table-layout: fixed;
-  thead th { font-size: 0.85rem; font-weight: 600; vertical-align: bottom; padding: 0 0.8rem 0.4rem 0; border-bottom: 2px solid $ink; }
-  thead th:nth-child(1) { width: 27%; } thead th:nth-child(2) { width: 34%; padding-right: 0; } thead th:nth-child(3) { width: 9%; padding-left: 1rem; }
+.scroller { overflow-x: auto; margin-top: 1.4rem; }
+.borehole { width: 100%; border-collapse: collapse; font-size: 0.94rem; table-layout: fixed;
+  [hidden] { display: none !important; }
+  thead th { font-size: 0.85rem; font-weight: 600; vertical-align: bottom; padding: 0 0 0.4rem; border-bottom: 2px solid $ink;
+    &:first-child { width: 26%; }
+    > a { font-size: 1.02rem; font-weight: 700; } .when { display: block; color: $quiet; font-weight: 400; margin-bottom: 0.6rem; } }
+  .grade { width: 3.9rem; padding-left: 0.8rem; font-weight: 650; abbr { text-decoration: none; } }
   .group th { padding: 1rem 0 0.35rem 1.9rem; font-weight: 700; }
   .role th { font-weight: 450; padding: 0.42rem 0.8rem 0.42rem 1.9rem; line-height: 1.3; }
-  .grade { padding-left: 1rem; font-weight: 650; }
-  .check { color: $quiet; font-size: 0.86rem; line-height: 1.3; padding: 0.42rem 0; }
-  .role th, .role .grade, .role .check { transition: opacity 0.15s; }
-  .role.dim th, .dim .grade, .dim .check { opacity: 0.28; } .dim .plot { opacity: 0.3; } }
-.scale { display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; line-height: 1.15; font-weight: 500; font-size: 0.8rem; }
+  .check { color: $quiet; font-size: 0.86rem; line-height: 1.3; padding: 0.42rem 0; width: 30%; }
+  thead .check { color: $ink; padding: 0 0 0.4rem; }
+  .role th, .grade, .plot, .check { transition: opacity 0.15s; }
+  .dim { opacity: 0.28; } }
+@mixin upright { font-size: 0.72rem; justify-items: center; align-items: end; span { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; } }
+.scale { display: grid; align-items: end; grid-template-columns: repeat(4, 1fr); text-align: center; line-height: 1.15; font-weight: 500; font-size: 0.8rem; }
+.many .scale { @include upright; }
 .track { position: relative; padding: 0; }
 .plot { position: absolute; inset: 0; background: linear-gradient(to right, $rule 1px, transparent 1px) 0 0 / 25% 100%; border-right: 1px solid $rule;
   i { position: absolute; top: 0; }
@@ -97,8 +107,7 @@ table.data {
   .run { bottom: -1px; width: 4px; margin-left: -2px; background: $water; z-index: 2; }
   .step { height: 4px; margin-top: -2px; background: $water; z-index: 2; box-shadow: -2px 0 $water, 2px 0 $water; }
   .shift { top: 50%; border-top: 2px dotted $ink; }
-  .own { top: 50%; width: 11px; height: 11px; margin: -5px 0 0 -5px; border: 2px solid $ink; border-radius: 50%; background: #fff; z-index: 3; }
-  .second { background: $ochre; margin-left: 3px; z-index: 1; } .step.second { box-shadow: none; margin-top: 3px; } }
+  .own { top: 50%; width: 11px; height: 11px; margin: -5px 0 0 -5px; border: 2px solid $ink; border-radius: 50%; background: #fff; z-index: 3; } }
 .stratum { background-repeat: repeat-y; background-position: 0 0; background-size: 18px auto; }
 .borehole caption { position: absolute !important; }
 code:not(.sourceCode code) { color: $ink; background: #edf2f4; }
@@ -108,8 +117,7 @@ code:not(.sourceCode code) { color: $ink; background: #edf2f4; }
 .s2 { @include lith("%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Cpath d='M0 5q4.500-4 9 0t9 0M0 14q4.500-4 9 0t9 0' stroke='%23075f78' stroke-width='1.500' fill='none'/%3E%3C/svg%3E"); }
 .s3 { @include lith("%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Cpath d='M1 4h7M11 4h6M5 10h8M0 16h5M9 16h7' stroke='%2314262e' stroke-width='1.500' fill='none'/%3E%3C/svg%3E"); }
 .key { font-size: 0.86rem; color: $quiet; margin: 0.9rem 0 0; }
-.k-run, .k-second { display: inline-block; width: 4px; height: 1rem; background: $water; vertical-align: -0.2rem; margin: 0 0.3rem 0 0; }
-.k-second { background: $ochre; margin-left: 1rem; } .k-second[hidden] { display: none; }
+.k-run { display: inline-block; width: 4px; height: 1rem; background: $water; vertical-align: -0.2rem; margin: 0 0.3rem 0 0; }
 .k-own { display: inline-block; width: 11px; height: 11px; border: 2px solid $ink; border-radius: 50%; vertical-align: -0.05rem; margin: 0 0.3rem 0 1rem; }
 
 .columns-2 { display: grid; grid-template-columns: 1.25fr 1fr; gap: 0 4rem; margin-top: 1rem; }
@@ -118,12 +126,13 @@ code:not(.sourceCode code) { color: $ink; background: #edf2f4; }
 @media (max-width: 800px) {
   .columns-2, .pair { grid-template-columns: 1fr; }
   .filters { grid-template-columns: 1fr 1fr; button:nth-child(3) { border-left: 0; } button:nth-child(n+3) { border-top: 1px solid $rule; } }
-  .borehole { font-size: 0.88rem;
+  .borehole { font-size: 0.88rem; &.many { min-width: 38rem; thead th:first-child { width: 22%; } }
     .check { display: none; }
-    thead th:nth-child(1) { width: 42%; } thead th:nth-child(2) { width: 42%; } thead th:nth-child(3) { width: 16%; font-size: 0.68rem; padding: 0 0 0.4rem 0.35rem; }
-    .grade { padding-left: 0.9rem; } .group th, .role th { padding-left: 1.6rem; } }
-  .scale { font-size: 0.72rem; justify-items: center; align-items: end; span { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; } }
-  .borehole thead th:nth-child(2) { padding-bottom: 0.4rem; }
+    &:not(.many) thead th:first-child { width: 34%; } .grade { width: 1.7rem; padding-left: 0.4rem; } thead .grade abbr { font-size: 0; }
+    thead th > a { font-size: 0.86rem; line-height: 1.2; display: block; } .when { font-size: 0.72rem; }
+    .group th, .role th { padding-left: 1.5rem; padding-right: 0.3rem; } }
+  .hint { display: none; }
+  .scale { @include upright; }
   /* Data tables become one block per row, with the column name beside each value */
   table.data:not(.narrow) { thead { position: absolute; clip-path: inset(50%); height: 1px; overflow: hidden; }
     &, caption, tbody, tr, th, td { display: block; width: 100%; }

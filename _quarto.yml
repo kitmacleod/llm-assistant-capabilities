@@ -9,6 +9,7 @@ project:
   resources:
     - robots.txt
     - data/*.csv
+    - data/answers/*.txt
     - assets/self-assessment-prompt.txt
     - assets/fonts/*
 
@@ -37,8 +38,12 @@ website:
     left:
       - text: Dashboard
         href: index.qmd
-      - text: Opus 5.6 report
-        href: models/claude-opus-5-6.qmd
+      - text: Reports
+        menu:
+          - text: Claude Opus 5.6
+            href: models/claude-opus-5-6.qmd
+          - text: Claude Sonnet 5.6
+            href: models/claude-sonnet-5-6.qmd
       - text: Other strengths
         href: strengths.qmd
       - text: Evidence

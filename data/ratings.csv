@@ -1,5 +1,5 @@
 model_id,role_id,self_rating,self_confidence,adjusted_rating,evidence_grade,best_at,check_for,reason_for_change,evidence_ids
-claude-opus-5-6,1,4,high,4,B,"Cleaning, joining, summarising, plotting with code it can run",Dropped rows or a bad join that was not flagged,,causalds dab
+claude-opus-5-6,1,4,high,4,A,"Cleaning, joining, summarising, plotting with code it can run",Dropped rows or a bad join that was not flagged,,plotly dab
 claude-opus-5-6,2,3,medium,3,B,"tidyverse, ggplot2, standard models",Outdated or invented arguments in smaller packages,,posit-r repro
 claude-opus-5-6,3,3,medium,3,B,Choosing and explaining standard methods,Causal claims the design cannot support; intervals that are too narrow,,causalds
 claude-opus-5-6,4,3,medium,3,C,"Baselines, pipelines, evaluation code",Leakage across time or space; over-optimistic validation,,causalds
@@ -29,3 +29,33 @@ claude-opus-5-6,27,2,medium,2,C,"First-pass coding, organising themes",Dissent a
 claude-opus-5-6,28,3,medium,2,B,"Screening, extraction, structuring",Missed studies; citations that do not exist or do not support the claim,Recent studies across models report invented references and incomplete extraction.,clinb scilit
 claude-opus-5-6,29,3,high,3,B,Clear briefs for a stated audience,Smoothing over disagreement and uncertainty,,sci2pol overgen
 claude-opus-5-6,30,2,medium,2,D,Mapping positions and trade-offs,Unwritten politics that the model does not know about,,
+claude-sonnet-5-6,1,4,medium,4,A,"Cleaning, reshaping, summarising, reproducible scripts",A join or filter that silently drops or duplicates rows; missing-value codes treated as data,,plotly-sonnet
+claude-sonnet-5-6,2,3,medium,3,B,"tidyverse, model fitting, Quarto reports",Arguments that are wrong for your package version; factor or NA handling that changes the result,,posit-r-sonnet repro
+claude-sonnet-5-6,3,3,medium,3,B,"Choosing and fitting standard models, explaining assumptions",Clustered or autocorrelated observations treated as independent,,causalds
+claude-sonnet-5-6,4,3,medium,3,C,"Baselines, pipelines, cross-validation code","Leakage: scaling before the split, or random folds on time or spatial data",,causalds
+claude-sonnet-5-6,5,3,medium,2,B,"xarray, GeoPandas, raster processing code",Wrong projection or resampling; areas computed in degrees; nodata or cloud included,An earlier Opus completed under a third of tasks in a 2026 GIS benchmark.,gisagent
+claude-sonnet-5-6,6,4,medium,4,C,"Clear standard charts, faceting, consistent styling",Overlapping labels or clipped legends; an axis range that hides variation,,chartography-sonnet
+claude-sonnet-5-6,7,3,medium,3,B,"Queries, window functions, schema drafts",Joins that inflate sums; a wrong assumption about what one row represents,,dataeng-sonnet
+claude-sonnet-5-6,8,3,high,3,B,"Ingest, transform, validation, orchestration code",Reruns that duplicate records; partial loads that look successful,,dataeng-sonnet
+claude-sonnet-5-6,9,3,medium,3,B,"APIs, typed handlers, integration code",Unvalidated input; a missing authorisation check on one route,,multiswe veracode-sonnet
+claude-sonnet-5-6,10,4,medium,3,A,"Structure, packaging, tests, refactoring",Tests that confirm what the code does instead of what you need,About half of hard coding tasks still fail.,frontiercode-sonnet frontiercode-aa-sonnet
+claude-sonnet-5-6,11,3,medium,3,B,"Command-line tools, services, idiomatic error handling",Goroutine leaks or data races that pass ordinary tests,,swemulti
+claude-sonnet-5-6,12,3,medium,3,B,"Libraries, Python bindings, working through compiler errors","Clones, unwrap or unsafe used to make it compile",,swemulti multiswe
+claude-sonnet-5-6,13,4,medium,4,A,"Components, static sites, responsive layouts","Breaks at untried widths, or in empty, loading, error or long-text states",,vibecode-sonnet
+claude-sonnet-5-6,14,3,medium,3,A,Coherent layouts and hierarchy from a brief,"A generic look, with too much text and too many boxes",,webdev-sonnet
+claude-sonnet-5-6,15,2,medium,2,B,"Semantic HTML, contrast, labels, obvious fixes",A page declared accessible from its markup alone,,webaccess
+claude-sonnet-5-6,16,3,high,3,A,"Reproducing faults, tracing causes, writing tests",A fix for a symptom; a test weakened to get a pass,,swemm-sonnet
+claude-sonnet-5-6,17,3,medium,3,A,"Scripts, containers, CI workflows",Outdated settings; over-broad permissions; the wrong target,,terminal-sonnet terminal-vals-sonnet
+claude-sonnet-5-6,18,2,medium,2,A,"Spotting common weaknesses, hardening suggestions",Flaws that depend on how components interact,,veracode-sonnet
+claude-sonnet-5-6,19,3,medium,3,B,"Process explanation, data diagnostics, method options","A process or parameter borrowed from a different climate, scale or catchment",,hydrose
+claude-sonnet-5-6,20,2,medium,2,B,"Model wrappers, calibration scripts, diagnostics",A good fit from unphysical parameters; a water balance that does not close,,hydroagent-sonnet
+claude-sonnet-5-6,21,2,low,2,C,"Framing options, supply-demand calculations, scenarios",Superseded or wrong-jurisdiction guidance; missing licence and abstraction limits,,hydrose
+claude-sonnet-5-6,22,2,medium,2,C,"Frequency analysis, indices, summaries of risk",Return periods extrapolated from short or non-stationary records,,hydroagent-sonnet
+claude-sonnet-5-6,23,2,medium,2,C,"Processing ensemble data, explaining scenarios",Mixed baselines or scenarios; ensemble spread treated as probability,,clinb
+claude-sonnet-5-6,24,3,low,2,C,"Structuring options, pathways, appraisal criteria","A generic list that ignores local feasibility, who pays and maladaptation",Low confidence in the self-rating and no direct evidence.,clinb
+claude-sonnet-5-6,25,3,low,2,D,"Change analysis, framing drivers and trade-offs",Changes in map classification that look like changes in land use,Low confidence in the self-rating and no published test found.,
+claude-sonnet-5-6,26,3,medium,3,B,"Survey and panel analysis, model specification",Survey weights or design ignored; causal wording for an association,,repro causalds
+claude-sonnet-5-6,27,2,medium,2,C,"Draft codebooks, first-pass coding, interview guides",Tidy themes that flatten disagreement; paraphrased or misattributed quotations,,qualreview
+claude-sonnet-5-6,28,2,high,2,B,"Search strategies, screening drafts, structuring findings",A real citation attached to a claim it does not support; relevant studies missed,,clinb scilit
+claude-sonnet-5-6,29,3,medium,3,B,"Plain, well-structured briefs adapted to an audience",Caveats smoothed away; recommendations firmer than the evidence allows,,sci2pol overgen
+claude-sonnet-5-6,30,1,medium,1,D,"Listing perspectives, likely objections, questions to ask","A confident account of who will accept what, with no knowledge of current relationships",,

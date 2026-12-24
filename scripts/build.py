@@ -5,7 +5,6 @@ data does not fit together, so a half-added model never reaches the site.
 """
 import csv
 import html
-import json
 from datetime import date
 from pathlib import Path
 
@@ -71,6 +70,8 @@ for table, rows in (("ratings.csv", ratings), ("other_areas.csv", areas)):
     for r in rows:
         for i in r["evidence_ids"].split():
             check(i in ev, f"{table}: evidence_id '{i}' is not in evidence.csv")
+for m in model_ids:
+    check((DATA / "answers" / f"{m}.txt").exists(), f"data/answers/{m}.txt is missing: save the model's unedited answer there")
 check(all(a["model_id"] in by_model for a in areas), "other_areas.csv names an unknown model")
 
 
@@ -110,29 +111,10 @@ def source_line(m):
 
 # Landing page -----------------------------------------------------------------
 first = models[0]
-payload = {
-    "levels": LEVELS,
-    "models": {
-        m["model_id"]: {
-            "name": m["name"],
-            "assessed": nice_date(m["assessed_on"]),
-            "url": f'models/{m["model_id"]}.html',
-            "ratings": {
-                i: {k: by_model[m["model_id"]][i][s] for k, s in
-                    (("self", "self_rating"), ("level", "adjusted_rating"), ("grade", "evidence_grade"), ("check", "check_for"))}
-                for i in role_ids
-            },
-        } for m in models
-    },
-}
-
-
-def track(i, prev):
-    r = by_model[first["model_id"]][i]
-    return trace(r["adjusted_rating"], r["self_rating"], prev)
 
 
 def trace(level, own, prev):
+    """Draw one row of a model's line: the level, any step, and any self-rating that differed."""
     x = lambda v: (v - 0.5) * 25
     parts = [f'<i class="fill" style="width:{x(level)}%"></i>',
              f'<i class="run" style="left:{x(level)}%"></i>']
@@ -144,58 +126,77 @@ def trace(level, own, prev):
     return "".join(parts)
 
 
-body, prev = [], None
+body, prev = [], {m: None for m in model_ids}
 for g, group in enumerate(groups):
-    members = [r for r in roles if r["group"] == group]
-    body.append(f'<tbody class="stratum s{g % 4}"><tr class="group"><th scope="rowgroup">{esc(group)}</th>'
-                f'<td class="track"><span class="plot" aria-hidden="true">{trace(prev, prev, prev) if prev else ""}</span></td><td colspan="2"></td></tr>')
-    for r in members:
-        x = by_model[first["model_id"]][r["role_id"]]
-        body.append(
-            f'<tr class="role" data-role="{r["role_id"]}" data-level="{x["adjusted_rating"]}"><th scope="row">{esc(r["role"]).replace("/", "/<wbr>")}</th>'
-            f'<td class="track"><span class="visually-hidden">{LEVELS[x["adjusted_rating"]]}</span>'
-            f'<span class="plot" aria-hidden="true">{track(r["role_id"], prev)}</span></td>'
-            f'<td class="grade">{x["evidence_grade"]}</td><td class="check">{esc(x["check_for"])}</td></tr>')
-        prev = x["adjusted_rating"]
+    # The heading row carries each line through, so that it stays unbroken.
+    through = "".join(
+        f'<td class="track" data-m="{m}"><span class="plot" aria-hidden="true">{trace(prev[m], prev[m], prev[m]) if prev[m] else ""}</span></td>'
+        f'<td class="grade" data-m="{m}"></td>' for m in model_ids)
+    body.append(f'<tbody class="stratum s{g % 4}"><tr class="group"><th scope="rowgroup">{esc(group)}</th>{through}<td class="check"></td></tr>')
+    for r in (r for r in roles if r["group"] == group):
+        cells, checks = "", ""
+        for m in model_ids:
+            x = by_model[m][r["role_id"]]
+            level = x["adjusted_rating"]
+            cells += (f'<td class="track" data-m="{m}" data-level="{level}"><span class="visually-hidden">{LEVELS[level]}</span>'
+                      f'<span class="plot" aria-hidden="true">{trace(level, x["self_rating"], prev[m])}</span></td>'
+                      f'<td class="grade" data-m="{m}">{x["evidence_grade"]}</td>')
+            checks += f'<span data-m="{m}">{esc(x["check_for"])}</span>'
+            prev[m] = level
+        body.append(f'<tr class="role"><th scope="row">{esc(r["role"]).replace("/", "/<wbr>")}</th>{cells}<td class="check">{checks}</td></tr>')
     body.append("</tbody>")
 
-options = "".join(f'<option value="{m["model_id"]}">{esc(m["name"])}</option>' for m in models)
-if len(models) > 1:
-    compare = f'<label for="compare">Compare with</label><select id="compare"><option value="">No other model</option>{options}</select>'
-else:
-    compare = '<span class="only">Only one model so far. <a href="method.html#add-a-model">Add another to compare</a></span>'
-count = lambda n: sum(r["adjusted_rating"] == n for r in by_model[first["model_id"]].values())
+shown = "".join(f'<label><input type="checkbox" value="{m["model_id"]}" checked> {esc(m["name"])}</label>' for m in models)
+
+
+def tally(n):
+    return "".join(
+        f'<span data-m="{m["model_id"]}"><b>{sum(r["adjusted_rating"] == n for r in by_model[m["model_id"]].values())}</b> {esc(m["name"])}</span>'
+        for m in models)
+
+
 buttons = "".join(
-    f'<button type="button" data-level="{n}" aria-pressed="false"><b><span class="count">{count(n)}</span> {LEVELS[n]}</b><span>{MEANING[n]}</span></button>'
+    f'<button type="button" data-level="{n}" aria-pressed="false"><b class="name">{LEVELS[n]}</b><span class="means">{MEANING[n]}</span><span class="tally">{tally(n)}</span></button>'
     for n in (4, 3, 2, 1))
 scale = "".join(f"<span>{LEVELS[n]}</span>" for n in (1, 2, 3, 4))
+heads = "".join(
+    f'<th scope="col" data-m="{m["model_id"]}"><a href="models/{m["model_id"]}.html">{esc(m["name"])}</a><span class="when">{nice_date(m["assessed_on"])}</span>'
+    f'<span class="scale" aria-hidden="true">{scale}</span></th><th scope="col" class="grade" data-m="{m["model_id"]}"><abbr title="Evidence grade, A to D">Evid.</abbr></th>'
+    for m in models)
+compare = '<button type="button" id="differences" aria-pressed="false">Highlight differences</button>' if len(models) > 1 else ""
 
 log = f"""<section class="log" aria-labelledby="log-title">
-<h2 id="log-title" class="visually-hidden">Ratings for 30 kinds of work</h2>
-<div class="controls"><label for="model">Showing</label><select id="model">{options}</select>{compare}
-<span class="when">Assessed <span id="assessed">{nice_date(first["assessed_on"])}</span></span></div>
+<h2 id="log-title" class="visually-hidden">Ratings for {len(roles)} kinds of work</h2>
+<div class="controls"><fieldset><legend>Models shown</legend>{shown}</fieldset>{compare}</div>
 <div class="filters" role="group" aria-label="Highlight one level">{buttons}</div>
-<table class="borehole"><caption class="visually-hidden">Adjusted rating, evidence grade and what to check, for each kind of work</caption>
-<thead><tr><th scope="col">Kind of work</th><th scope="col"><span class="visually-hidden">Rating</span><span class="scale" aria-hidden="true">{scale}</span></th><th scope="col">Evidence</th><th scope="col" class="check">What to check for</th></tr></thead>
-{''.join(body)}</table>
-<p class="key"><span class="k-run"></span> Rating after checking the evidence <span class="k-own"></span> The model's own rating, where it differed <span class="k-second" hidden></span><span class="k-second-text" hidden></span></p>
-<p class="key">Evidence runs from A, this model tested on matching work, to D, nothing found. <a href="method.html#evidence-grades">How grades work</a></p>
-</section>
-<script type="application/json" id="ratings">{json.dumps(payload).replace("</", "<" + chr(92) + "/")}</script>"""
+<div class="scroller"><table class="borehole"><caption class="visually-hidden">Adjusted rating and evidence grade for each kind of work and model</caption>
+<thead><tr><th scope="col">Kind of work</th>{heads}<th scope="col" class="check">What to check for</th></tr></thead>
+{''.join(body)}</table></div>
+<p class="key"><span class="k-run"></span> Rating after checking the evidence <span class="k-own"></span> The model's own rating, where it differed</p>
+<p class="key">Evidence runs from A, tested on matching work, to D, nothing found. <a href="method.html#evidence-grades">How grades work</a>. <span class="hint">Show one model to see what to check for in each role.</span></p>
+</section>"""
 write(OUT / "log.md", raw(log))
 
-cover = []
-for group in groups:
-    ids = [r["role_id"] for r in roles if r["group"] == group]
-    cells = [sum(by_model[first["model_id"]][i]["evidence_grade"] == g for i in ids) for g in GRADES]
-    cover.append([esc(group)] + [str(c) if c else '<span class="zero">0</span>' for c in cells])
+# Where the models differ
+rows = []
+for r in roles:
+    xs = [by_model[m][r["role_id"]] for m in model_ids]
+    if len({x["adjusted_rating"] for x in xs}) > 1:
+        direct = [m["name"] for m, x in zip(models, xs) if x["evidence_grade"] == "A"]
+        rows.append([esc(r["role"]), *[LEVELS[x["adjusted_rating"]] for x in xs],
+                     "All of them" if len(direct) == len(models) else esc(", ".join(direct)) or "None"])
+write(OUT / "differences.md", raw(table(
+    ["Role", *[esc(m["name"]) for m in models], "Tested directly"], rows,
+    "Roles where the adjusted ratings differ. Where a model was not tested directly, its rating rests largely on its own opinion.")) if rows else "No ratings differ yet.\n")
+
 write(OUT / "coverage.md", raw(table(
-    ["Area", "A", "B", "C", "D"], cover,
-    f"Number of roles with each evidence grade. {source_line(first)}.", " narrow")))
+    ["Model", *GRADES],
+    [[esc(m["name"]), *[str(sum(x["evidence_grade"] == g for x in by_model[m["model_id"]].values())) for g in GRADES]] for m in models],
+    f"Number of roles, out of {len(roles)}, with each evidence grade.", " narrow")))
 
 rows = []
-for b in dict.fromkeys(d["benchmark"] for d in duels):
-    ds = [d for d in duels if d["benchmark"] == b]
+for b, by in dict.fromkeys((d["benchmark"], d["run_by"]) for d in duels):
+    ds = [d for d in duels if (d["benchmark"], d["run_by"]) == (b, by)]
     bars = "".join(
         f'<span class="bar{" top" if float(d["score"]) == max(float(x["score"]) for x in ds) else ""}"><span>{esc(d["model"])}</span>'
         f'<span class="rail"><i style="width:{float(d["score"])}%"></i></span><b>{float(d["score"]):.1f}%</b></span>' for d in ds)
@@ -248,7 +249,7 @@ page-layout: full
 <!-- Built by scripts/build.py. Edit the files in data/ instead. -->
 
 ::: {{.assessed}}
-Model: **{m['name']}** (`{m['api_name']}`), made by {m['maker']}. Assessed {nice_date(m['assessed_on'])} with prompt {m['prompt_version']}. Rated by: {m['assessed_by']}.
+Model: **{m['name']}** (`{m['api_name']}`), made by {m['maker']}. Assessed {nice_date(m['assessed_on'])} with prompt {m['prompt_version']}. {m['assessed_by']}. [Read its original answer](../data/answers/{m['model_id']}.txt).
 :::
 
 ## Summary
