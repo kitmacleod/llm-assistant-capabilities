@@ -229,7 +229,7 @@ write(OUT / "models.md", raw(table(
     [[f'<a href="models/{m["model_id"]}.html">{esc(m["name"])}</a>', esc(m["maker"]), nice_date(m["assessed_on"]), esc(m["prompt_version"])] for m in models],
     "Models assessed so far.")))
 prompt = (ROOT / "assets/self-assessment-prompt.txt").read_text(encoding="utf-8").strip()
-write(OUT / "prompt.md", f"````{{.text}}\n{prompt}\n````\n")
+write(OUT / "prompt.md", f"````{{.markdown .prompt}}\n{prompt}\n````\n")
 write(OUT / "grades.md", "".join(f"- **{k}**: {v}\n" for k, v in GRADES.items()))
 
 # One page per model -----------------------------------------------------------

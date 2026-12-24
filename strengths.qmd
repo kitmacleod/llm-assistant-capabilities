@@ -1,5 +1,6 @@
 ---
 title: "Other strengths and weak spots"
+pagetitle: "Where Claude Opus 5.6 is notably strong or weak"
 description: "Tasks beyond the 30 rated roles where Claude Opus 5.6 is notably strong or weak, from checking papers for errors to reading maps, with sources."
 ---
 

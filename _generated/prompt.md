@@ -1,4 +1,4 @@
-````{.text}
+````{.markdown .prompt}
 Rate your own capability in each of the 30 roles below, as if advising a researcher deciding how closely to check your work.
 
 Rate the work, not your knowledge of the topic. Assume a realistic task, a competent brief, and the tools the role needs.

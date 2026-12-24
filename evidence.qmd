@@ -1,5 +1,6 @@
 ---
 title: "Evidence"
+pagetitle: "Benchmarks and studies behind the LLM ratings"
 description: "The published benchmarks and studies behind the ratings, with the model tested, the date, who ran each test and a link to the source."
 page-layout: full
 toc: false

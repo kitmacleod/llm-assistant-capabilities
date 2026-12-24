@@ -2,6 +2,7 @@ project:
   type: website
   output-dir: _site
   pre-render: scripts/build.py
+  post-render: scripts/seo.py
   render:
     - "*.qmd"
     - "models/*.qmd"
@@ -61,3 +62,4 @@ format:
     section-divs: true
     smooth-scroll: false
     code-copy: true
+    include-in-header: assets/goatcounter.html

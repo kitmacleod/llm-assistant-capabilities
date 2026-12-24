@@ -33,6 +33,19 @@ main a { text-underline-offset: 0.15em; }
 :focus-visible { outline: 3px solid $ochre; outline-offset: 2px; }
 .assessed { border-left: 4px solid $water; padding-left: 1rem; }
 
+/* The prompt: long lines wrap, and the box scrolls up and down */
+pre.prompt { max-height: 28rem; overflow: hidden auto; margin: 0; padding: 1rem 1.2rem; background: #f4f7f8; border: 1px solid $rule;
+  /* Drawn by hand so that it always shows, even where the system hides scrollbars */
+  &::-webkit-scrollbar { width: 14px; }
+  &::-webkit-scrollbar-track { background: #dfe7ea; }
+  &::-webkit-scrollbar-thumb { background: #6d868f; border: 3px solid #dfe7ea; border-radius: 7px; }
+  code.sourceCode { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.86rem; line-height: 1.5; }
+  code.sourceCode > span { text-indent: 0; padding-left: 0; }
+  code span { color: $ink !important; font-weight: 400 !important; } }
+
+:has(> pre.prompt) > .code-copy-button, pre.prompt > .code-copy-button { right: 18px; }
+:has(> div > pre.prompt) > .code-copy-button { right: 18px; }
+
 /* Tables */
 table.data {
   width: 100%; margin: 0.5rem 0 2rem; border-collapse: collapse; font-size: 0.9rem; font-variant-numeric: tabular-nums;

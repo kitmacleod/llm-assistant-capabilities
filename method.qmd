@@ -1,5 +1,6 @@
 ---
 title: "Method"
+pagetitle: "How the LLM capability ratings are made"
 description: "How the ratings are made, the prompt to give another LLM, and how to add its results to the dashboard."
 ---
 
